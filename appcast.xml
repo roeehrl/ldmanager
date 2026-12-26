@@ -4,22 +4,26 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>LD Manager</title>
         <item>
-            <title>0.1.5</title>
-            <pubDate>Fri, 13 Nov 2026 15:40:48 +0200</pubDate>
+            <title>0.1.6</title>
+            <pubDate>Sat, 26 Dec 2026 23:56:27 +0200</pubDate>
             <link>https://github.com/roeehrl/ldmanager</link>
-            <sparkle:fullReleaseNotesLink>https://github.com/roeehrl/ldmanager/releases/tag/v0.1.5</sparkle:fullReleaseNotesLink>
-            <sparkle:version>6</sparkle:version>
-            <sparkle:shortVersionString>0.1.5</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+            <sparkle:fullReleaseNotesLink>https://github.com/roeehrl/ldmanager/releases/tag/v0.1.6</sparkle:fullReleaseNotesLink>
+            <sparkle:version>7</sparkle:version>
+            <sparkle:shortVersionString>0.1.6</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="markdown"><![CDATA[## LD Manager 0.1.5
+            <description sparkle:format="markdown"><![CDATA[## LD Manager 0.1.6
 
-- **Menu bar only.** Turn off Show in Dock in Settings › General and LD Manager lives in the menu bar; its Dock icon appears only while a window is open. Show in menu bar hides the menu bar item instead, for those who prefer the Dock.
+- **Crash fixed.** With a job selected, opening the Job menu crashed LD Manager, and a keyboard shortcut such as ⌘C could too. Thanks to junyan-zhang for the report.
+- **macOS 15.** LD Manager and `ldm` now run on macOS 15 Sequoia as well as macOS 26 and later.
+- **Simplified Chinese.** The app is available in Simplified Chinese, translated by YuTong-dev. Job states and the explanations under Problems are still in English.
+- **Links.** `ldmanager://job?label=…` opens a job and `ldmanager://doctor` opens Problems. Links only show things; they can’t start, stop or change a job.
+- **New signing name.** LD Manager is now signed by Codonic Dev LLC; earlier versions were signed by BlueGuru LLC. If you use the privileged helper, it can show “Helper not responding” for up to a minute after this update while macOS switches over. It repairs itself, and your approval is kept. If it doesn’t, choose Repair Helper in the sidebar.
 ]]></description>
-            <enclosure url="https://github.com/roeehrl/ldmanager/releases/download/v0.1.5/LD-Manager.dmg" length="4631261" type="application/octet-stream" sparkle:edSignature="/rhHDMGc+oOhJAruuI28ZaSEvh+kaRb8sorInqk6jS2qI8wODxUIIerbh9bhWn2t7hdis318znkpstZrKKBBDg=="></enclosure>
+            <enclosure url="https://github.com/roeehrl/ldmanager/releases/download/v0.1.6/LD-Manager.dmg" length="4360435" type="application/octet-stream" sparkle:edSignature="NEYbxq99bA7wAZRAXRAWl3vDRB8lMSdh7ZOd7dBUNnJsySxMtE167u8kuNhgrMq5fTJbOHK0y2G8kYfbHKjrDw=="></enclosure>
         </item>
     </channel>
 </rss><!-- sparkle-signatures:
-edSignature: nFzb26Xl4MyrPgk0XXUR1q12DdJ981S/oO/JpKerRIF8kVZtXErc/0nb2kTxyB+tninmhBe6jHJH3xaEdoyJAA==
-length: 1646
+edSignature: ogcBnPLbzOtPuUQs4+Of9tgurZsSCfGoD/oMJSSyfylTgXQ91qe9mbZFDhpguzL0bbGtrdsGhvBbmywodfhRDQ==
+length: 2351
 -->
