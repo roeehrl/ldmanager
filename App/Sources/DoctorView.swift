@@ -104,7 +104,7 @@ struct DoctorView: View {
                     }
                     .disabled(model.isCheckingBackground)
                     .help(model.background.map { "Login Items last read \($0.date.formatted(.relative(presentation: .named))). Checking again asks for your password." }
-                          ?? "Also check App Background Activity. macOS asks for your password.")
+                          ?? "Also check \(LoginItemsWording.section). macOS asks for your password.")
                 }
                 ToolbarItem {
                     Button { Task { await model.refresh() } } label: { Label("Check Again", systemImage: "arrow.clockwise") }

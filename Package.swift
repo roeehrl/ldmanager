@@ -3,7 +3,7 @@ import PackageDescription
 
 let package = Package(
     name: "LDManager",
-    platforms: [.macOS(.v26)],
+    platforms: [.macOS(.v15)],
     products: [
         .library(name: "LDCore", targets: ["LDCore"]),
         .executable(name: "ldm", targets: ["ldm"]),

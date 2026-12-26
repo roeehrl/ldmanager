@@ -6,7 +6,7 @@ import SwiftUI
 /// The section name in System Settings → General → Login Items, which changed across releases.
 enum LoginItemsWording {
     static var section: String {
-        ProcessInfo.processInfo.operatingSystemVersion.majorVersion >= 26 ? "App Background Activity" : "Allow in the Background"
+        BackgroundItem.settingsSection
     }
 }
 

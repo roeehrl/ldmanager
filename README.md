@@ -14,7 +14,7 @@
 <p align="center">
   <a href="https://github.com/roeehrl/ldmanager/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/roeehrl/ldmanager/actions/workflows/ci.yml/badge.svg"></a>
   <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-blue"></a>
-  <img alt="macOS 26+" src="https://img.shields.io/badge/macOS-26%2B-black?logo=apple">
+  <img alt="macOS 15+" src="https://img.shields.io/badge/macOS-15%2B-black?logo=apple">
   <img alt="Swift 6.2" src="https://img.shields.io/badge/Swift-6.2-F05138?logo=swift&logoColor=white">
   <img alt="SwiftUI" src="https://img.shields.io/badge/UI-SwiftUI-0A84FF">
 </p>
@@ -74,12 +74,12 @@ exit code — and tells you in plain words what's wrong and how to fix it.
   </tr>
 </table>
 
-Requires macOS 26 or later.
+Requires macOS 15 or later.
 
 ## Install
 
 **[Download LD Manager for Mac](https://github.com/roeehrl/ldmanager/releases/latest/download/LD-Manager.dmg)**
-(macOS 26 or later). It is signed and notarized by Apple: open the disk image and
+(macOS 15 or later). It is signed and notarized by Apple: open the disk image and
 drag LD Manager to Applications. The `ldm` command is inside the app; install it
 from **Settings → Command-line tool**, or download
 [`ldm-macos.zip`](https://github.com/roeehrl/ldmanager/releases/latest/download/ldm-macos.zip)
@@ -195,9 +195,9 @@ true to block manual checks) for `io.github.roeehrl.ldmanager`. The `ldm` comman
 connects to the network. Apart from that, LD Manager reads launchd's state with `launchctl`
 and your plist files on disk.
 
-**Why does it need macOS 26?**
-It uses the current SwiftUI and the Login Items (Background Task Management) behaviour of
-recent macOS. Supporting older versions is open for discussion — see Contributing.
+**Which macOS versions does it support?**
+macOS 15 Sequoia and later. It looks a little different before macOS 26, because it uses each
+version's own SwiftUI controls. macOS 14 lacks a window setting the app needs.
 
 **Why not the Mac App Store?**
 Sandboxed apps can't drive `launchctl` or read other apps' launch jobs.

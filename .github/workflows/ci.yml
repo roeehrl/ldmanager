@@ -60,3 +60,58 @@ jobs:
           test -d "build/DerivedData/Build/Products/Release/LD Manager.app"
       - name: Lint helper plist
         run: plutil -lint App/Helper/*.plist
+      - name: Pack the app for the macOS 15 job
+        run: |
+          APP="build/DerivedData/Build/Products/Release/LD Manager.app"
+          codesign --force --deep --sign - "$APP"
+          ditto -c -k --keepParent "$APP" app.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: app
+          path: app.zip
+          retention-days: 1
+
+  oldest:
+    name: Oldest supported macOS
+    needs: app
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Toolchain
+        run: |
+          sw_vers
+          sudo xcode-select -s "$(find /Applications -maxdepth 1 -name "Xcode_26*.app" | sort -V | tail -1)"
+          swift --version
+      - name: Test
+        run: swift test
+      - name: Every icon exists on this macOS
+        run: swift scripts/check-symbols.swift App/Sources
+      - name: ldm smoke test
+        run: |
+          swift build --product ldm
+          LDM="$(swift build --show-bin-path)/ldm"
+          "$LDM" list --no-color
+          "$LDM" doctor --no-color || true
+          "$LDM" show com.apple.Finder
+      - uses: actions/download-artifact@v4
+        with:
+          name: app
+      - name: Start the app
+        run: |
+          mkdir -p shots && ditto -x -k app.zip .
+          for view in apple problems; do
+            open "LD Manager.app" --args -demoSidebar $view -demoSelect com.apple.Finder
+            sleep 25
+            pgrep -x "LD Manager"
+            screencapture -x "shots/$view.png"
+            pkill -x "LD Manager"
+            sleep 2
+          done
+          if ls ~/Library/Logs/DiagnosticReports | grep "LD Manager"; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: macos-15-screenshots
+          path: shots
+          retention-days: 7

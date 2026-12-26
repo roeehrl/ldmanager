@@ -14,7 +14,7 @@
 <p align="center">
   <a href="https://github.com/roeehrl/ldmanager/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/roeehrl/ldmanager/actions/workflows/ci.yml/badge.svg"></a>
   <a href="LICENSE"><img alt="MIT ライセンス" src="https://img.shields.io/badge/licence-MIT-blue"></a>
-  <img alt="macOS 26+" src="https://img.shields.io/badge/macOS-26%2B-black?logo=apple">
+  <img alt="macOS 15+" src="https://img.shields.io/badge/macOS-15%2B-black?logo=apple">
   <img alt="Swift 6.2" src="https://img.shields.io/badge/Swift-6.2-F05138?logo=swift&logoColor=white">
   <img alt="SwiftUI" src="https://img.shields.io/badge/UI-SwiftUI-0A84FF">
 </p>
@@ -65,13 +65,13 @@ LD Manager は launchd が持つすべての層――ディスク上の plist、
   </tr>
 </table>
 
-macOS 26 以降が必要です。
+macOS 15 以降が必要です。
 
 <a id="install"></a>
 
 ## インストール
 
-**[LD Manager for Mac をダウンロード](https://github.com/roeehrl/ldmanager/releases/latest/download/LD-Manager.dmg)**（macOS 26 以降）。Apple による署名と公証を受けています。ディスクイメージを開き、LD Manager を「アプリケーション」フォルダにドラッグしてください。`ldm` コマンドはアプリに同梱されており、**Settings → Command-line tool** からインストールできます。[`ldm-macos.zip`](https://github.com/roeehrl/ldmanager/releases/latest/download/ldm-macos.zip) を単体でダウンロードすることもできます。各リリースには SHA-256 チェックサムが記載されています。
+**[LD Manager for Mac をダウンロード](https://github.com/roeehrl/ldmanager/releases/latest/download/LD-Manager.dmg)**（macOS 15 以降）。Apple による署名と公証を受けています。ディスクイメージを開き、LD Manager を「アプリケーション」フォルダにドラッグしてください。`ldm` コマンドはアプリに同梱されており、**Settings → Command-line tool** からインストールできます。[`ldm-macos.zip`](https://github.com/roeehrl/ldmanager/releases/latest/download/ldm-macos.zip) を単体でダウンロードすることもできます。各リリースには SHA-256 チェックサムが記載されています。
 
 <a id="from-source"></a>
 
@@ -168,8 +168,8 @@ ldm helper
 **どこかにデータを送信しますか？**
 アップデートの確認だけです。アプリは 1 日に 1 回ほど、このプロジェクトの GitHub Pages から署名付きの小さなファイル（`appcast.xml`）を取得します。新しいバージョンがあれば GitHub Releases からダウンロードし、終了時、またはメニューバーで待機中にインストールします。送られるのは通常のダウンロードと同じ情報（IP アドレスと、アプリ名とバージョンを含むユーザーエージェント）だけで、識別子、システム情報、アナリティクスはありません。アップデートにはこのプロジェクトの署名と Developer ID のコード署名が必要で、古いバージョンへの置き換えは拒否されます。「設定」›「ソフトウェアアップデート」でオフにできます。組織全体では、`io.github.roeehrl.ldmanager` に `SUEnableAutomaticChecks` を false（手動確認も止めるには `UpdatesDisabled` を true）に設定する構成プロファイルを使ってください。`ldm` コマンドはネットワークに接続しません。それ以外では、launchd の状態は `launchctl` で、plist はディスク上のファイルから読み取ります。
 
-**なぜ macOS 26 が必要なのですか？**
-最新の SwiftUI と、最近の macOS におけるログイン項目（Background Task Management）の挙動を利用しているためです。古いバージョンへの対応については議論の余地があります――「コントリビュート」を参照してください。
+**どの macOS に対応していますか？**
+macOS 15 Sequoia 以降です。各バージョンの標準の SwiftUI コントロールを使うため、macOS 26 より前では見た目が少し異なります。macOS 14 には、アプリに必要なウインドウの設定がありません。
 
 **なぜ Mac App Store で配布しないのですか？**
 サンドボックス化されたアプリでは、`launchctl` を操作することも、他のアプリの launchd ジョブを読み取ることもできないからです。

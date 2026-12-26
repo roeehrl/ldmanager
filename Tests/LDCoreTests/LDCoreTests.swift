@@ -459,3 +459,11 @@ import Testing
         #expect(HelperPolicy.bundleBuild(executable: "/usr/bin/true") == nil)
     }
 }
+
+@Suite struct SettingsWording {
+    @Test func sectionNameFollowsTheMacOSVersion() {
+        #expect(BackgroundItem.settingsSection(macOS: 15) == "Allow in the Background")
+        #expect(BackgroundItem.settingsSection(macOS: 26) == "App Background Activity")
+        #expect(BackgroundItem.settingsSection(macOS: 27) == "App Background Activity")
+    }
+}
