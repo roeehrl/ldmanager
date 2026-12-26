@@ -76,7 +76,8 @@ struct JobCommands: Commands {
             Button("Restart") { if let job { model.perform(.restart, on: job) } }
                 .keyboardShortcut("r", modifiers: [.command, .shift])
                 .disabled(job.map { !model.canRestart($0) } ?? true)
-            if let job { SignalMenu(job: job) }
+            // Menu bar commands don't inherit the windows' environment; without this, any shortcut crashes.
+            if let job { SignalMenu(job: job).environment(model) }
             Divider()
             Button(job?.isDisabled == true ? "Enable" : "Disable") {
                 if let job { model.setActive(job.isDisabled, job) }

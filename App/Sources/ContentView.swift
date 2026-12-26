@@ -40,6 +40,12 @@ struct ContentView: View {
         } message: {
             Text(model.errorMessage ?? "")
         }
+        .alert("Job Not Found", isPresented: Binding(get: { model.linkNotFound != nil }, set: { if !$0 { model.linkNotFound = nil } })) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text("No launchd job named “\(model.linkNotFound ?? "")” is installed here. It may have been removed.")
+        }
+        .onOpenURL { model.open($0) }
         .onChange(of: model.hasLoaded) { DemoHooks.apply(to: model) }
     }
 
@@ -169,6 +175,7 @@ struct JobTableView: View {
     var body: some View {
         @Bindable var model = model
         let rows = model.visibleJobs.map { JobRow($0, result: model.resultText(for: $0)) }.sorted(using: sortOrder)
+        ScrollViewReader { proxy in
         Table(rows, selection: $model.selectedJobID, sortOrder: $sortOrder) {
             TableColumn("", value: \.statusRank) { row in
                 StatusGlyph(status: model.displayStatus(row.job), title: model.statusTitle(row.job))
@@ -218,6 +225,18 @@ struct JobTableView: View {
                     ContentUnavailableView.search(text: model.search)
                 }
             }
+        }
+        // Runs again when the list changes, so it scrolls once the job's list is showing.
+        .task(id: [model.scrollToJobID ?? "", model.title]) {
+            guard let id = model.scrollToJobID, rows.contains(where: { $0.id == id }) else { return }
+            // Twice: in a long list the first jump lands by estimated row heights.
+            for _ in 0..<2 {
+                try? await Task.sleep(for: .milliseconds(150))
+                guard !Task.isCancelled else { return }
+                proxy.scrollTo(id, anchor: .center)
+            }
+            model.scrollToJobID = nil
+        }
         }
     }
 }
