@@ -5,35 +5,110 @@ import SwiftUI
 enum OperationKind: String, Sendable {
     case start, startNow, stop, forceQuit, restart, turnOn, turnOff, keepOff, load, unload, reload, signal
 
-    /// "Couldn’t <verb> it"
-    var verb: String {
+    /// Short failure label shown in tables and the menu bar.
+    var shortFailure: String {
         switch self {
-        case .start, .startNow: "start"
-        case .stop: "stop"
-        case .forceQuit: "force quit"
-        case .restart: "restart"
-        case .turnOn: "turn on"
-        case .turnOff, .keepOff: "turn off"
-        case .load: "load"
-        case .unload: "unload"
-        case .reload: "reload"
-        case .signal: "signal"
+        case .start, .startNow: String(localized: "Couldn’t start")
+        case .stop: String(localized: "Couldn’t stop")
+        case .forceQuit: String(localized: "Couldn’t force quit")
+        case .restart: String(localized: "Couldn’t restart")
+        case .turnOn: String(localized: "Couldn’t turn on")
+        case .turnOff, .keepOff: String(localized: "Couldn’t turn off")
+        case .load: String(localized: "Couldn’t load")
+        case .unload: String(localized: "Couldn’t unload")
+        case .reload: String(localized: "Couldn’t reload")
+        case .signal: String(localized: "Couldn’t send signal")
+        }
+    }
+
+    func failureSummary(_ reason: String) -> String {
+        switch self {
+        case .start, .startNow: String(localized: "Couldn’t start it: \(reason)")
+        case .stop: String(localized: "Couldn’t stop it: \(reason)")
+        case .forceQuit: String(localized: "Couldn’t force quit it: \(reason)")
+        case .restart: String(localized: "Couldn’t restart it: \(reason)")
+        case .turnOn: String(localized: "Couldn’t turn it on: \(reason)")
+        case .turnOff, .keepOff: String(localized: "Couldn’t turn it off: \(reason)")
+        case .load: String(localized: "Couldn’t load it: \(reason)")
+        case .unload: String(localized: "Couldn’t unload it: \(reason)")
+        case .reload: String(localized: "Couldn’t reload it: \(reason)")
+        case .signal: String(localized: "Couldn’t signal it: \(reason)")
+        }
+    }
+
+    func failureAlertTitle(_ title: String) -> String {
+        switch self {
+        case .start, .startNow: String(localized: "Couldn’t start “\(title)”.")
+        case .stop: String(localized: "Couldn’t stop “\(title)”.")
+        case .forceQuit: String(localized: "Couldn’t force quit “\(title)”.")
+        case .restart: String(localized: "Couldn’t restart “\(title)”.")
+        case .turnOn: String(localized: "Couldn’t turn on “\(title)”.")
+        case .turnOff, .keepOff: String(localized: "Couldn’t turn off “\(title)”.")
+        case .load: String(localized: "Couldn’t load “\(title)”.")
+        case .unload: String(localized: "Couldn’t unload “\(title)”.")
+        case .reload: String(localized: "Couldn’t reload “\(title)”.")
+        case .signal: String(localized: "Couldn’t signal “\(title)”.")
+        }
+    }
+
+    var waitButtonTitle: String {
+        switch self {
+        case .start, .startNow: String(localized: "Wait for start to finish")
+        case .stop: String(localized: "Wait for stop to finish")
+        case .forceQuit: String(localized: "Wait for force quit to finish")
+        case .restart: String(localized: "Wait for restart to finish")
+        case .turnOn: String(localized: "Wait for turn on to finish")
+        case .turnOff, .keepOff: String(localized: "Wait for turn off to finish")
+        case .load: String(localized: "Wait for load to finish")
+        case .unload: String(localized: "Wait for unload to finish")
+        case .reload: String(localized: "Wait for reload to finish")
+        case .signal: String(localized: "Wait for signal to finish")
+        }
+    }
+
+    func waitToRestore(_ title: String) -> String {
+        switch self {
+        case .start, .startNow: String(localized: "Wait for start to finish, then restore “\(title)”.")
+        case .stop: String(localized: "Wait for stop to finish, then restore “\(title)”.")
+        case .forceQuit: String(localized: "Wait for force quit to finish, then restore “\(title)”.")
+        case .restart: String(localized: "Wait for restart to finish, then restore “\(title)”.")
+        case .turnOn: String(localized: "Wait for turn on to finish, then restore “\(title)”.")
+        case .turnOff, .keepOff: String(localized: "Wait for turn off to finish, then restore “\(title)”.")
+        case .load: String(localized: "Wait for load to finish, then restore “\(title)”.")
+        case .unload: String(localized: "Wait for unload to finish, then restore “\(title)”.")
+        case .reload: String(localized: "Wait for reload to finish, then restore “\(title)”.")
+        case .signal: String(localized: "Wait for signal to finish, then restore “\(title)”.")
+        }
+    }
+
+    func progressAnnouncement(for title: String) -> String {
+        switch self {
+        case .start, .startNow: String(localized: "Starting \(title)")
+        case .stop: String(localized: "Stopping \(title)")
+        case .forceQuit: String(localized: "Force quitting \(title)")
+        case .restart: String(localized: "Restarting \(title)")
+        case .turnOn: String(localized: "Turning on \(title)")
+        case .turnOff, .keepOff: String(localized: "Turning off \(title)")
+        case .load: String(localized: "Loading \(title)")
+        case .unload: String(localized: "Unloading \(title)")
+        case .reload: String(localized: "Reloading \(title)")
+        case .signal: String(localized: "Sending signal to \(title)")
         }
     }
 
     /// The short word shown in the table and the menu bar while it runs.
     var progressWord: String {
         switch self {
-        case .start, .startNow: "Starting…"
-        case .stop: "Stopping…"
-        case .forceQuit: "Force quitting…"
-        case .restart: "Restarting…"
-        case .turnOn: "Turning on…"
-        case .turnOff, .keepOff: "Turning off…"
-        case .load: "Loading…"
-        case .unload: "Unloading…"
-        case .reload: "Reloading…"
-        case .signal: "Sending…"
+        case .start, .startNow: String(localized: "Starting…")
+        case .stop: String(localized: "Stopping…")
+        case .forceQuit: String(localized: "Force quitting…")
+        case .restart: String(localized: "Restarting…")
+        case .turnOn: String(localized: "Turning on…")
+        case .turnOff, .keepOff: String(localized: "Turning off…")
+        case .load: String(localized: "Loading…")
+        case .unload: String(localized: "Unloading…")
+        case .reload: String(localized: "Reloading…")
+        case .signal: String(localized: "Sending…")
         }
     }
 
@@ -47,11 +122,21 @@ enum PrimaryButton: Equatable, Sendable {
 
     var title: String {
         switch self {
-        case .restart: "Restart"
-        case .startNow: "Start Now"
-        case .runNow: "Run Now"
-        case .start: "Start"
-        case .enableAndStart: "Enable & Start"
+        case .restart: String(localized: "Restart")
+        case .startNow: String(localized: "Start Now")
+        case .runNow: String(localized: "Run Now")
+        case .start: String(localized: "Start")
+        case .enableAndStart: String(localized: "Enable & Start")
+        }
+    }
+
+    func accessibilityLabel(for jobTitle: String) -> String {
+        switch self {
+        case .restart: String(localized: "Restart \(jobTitle)")
+        case .startNow: String(localized: "Start \(jobTitle) now")
+        case .runNow: String(localized: "Run \(jobTitle) now")
+        case .start: String(localized: "Start \(jobTitle)")
+        case .enableAndStart: String(localized: "Enable and start \(jobTitle)")
         }
     }
 
@@ -107,7 +192,7 @@ struct ActionOutcome: Sendable {
     var followUp: FollowUp? { report.offerForceQuit ? .forceQuit : report.offerKeepOff ? .keepItOff : nil }
     /// The short form shows in the table and the menu bar for this long.
     var isFresh: Bool { Date().timeIntervalSince(finished) < 10 }
-    var short: String { failure != nil || report.tone == .failure ? "Couldn’t \(kind.verb)" : report.short }
+    var short: String { failure != nil || report.tone == .failure ? kind.shortFailure : report.short }
 }
 
 extension AppModel {
@@ -122,41 +207,45 @@ extension AppModel {
         let label = job.label
         switch kind {
         case .start, .startNow:
-            begin(kind, job, phase: job.isLoaded ? "Starting…" : "Loading…", ldm: ["start", label]) { fresh, phase in
+            begin(kind, job, phase: job.isLoaded ? String(localized: "Starting…") : String(localized: "Loading…"), ldm: ["start", label]) { fresh, phase in
                 try Lifecycle.start(fresh, onPhase: phase)
             }
         case .stop:
-            begin(kind, job, phase: job.stopUnloads ? "Stopping… unloading so launchd doesn’t restart it"
-                  : job.pid.map { "Stopping… sent SIGTERM to PID \($0)" } ?? "Stopping…", ldm: ["stop", label]) { fresh, phase in
+            begin(kind, job, phase: job.stopUnloads
+                  ? String(localized: "Stopping… unloading so launchd doesn’t restart it")
+                  : job.pid.map { String(localized: "Stopping… sent SIGTERM to PID \($0)") } ?? String(localized: "Stopping…"),
+                  ldm: ["stop", label]) { fresh, phase in
                 try Lifecycle.stop(fresh, onPhase: phase)
             }
         case .forceQuit:
             forceQuit(job)
         case .restart:
-            begin(kind, job, phase: job.pid.map { "Restarting… waiting for PID \($0) to quit" } ?? "Restarting…", ldm: ["restart", label]) { fresh, phase in
+            begin(kind, job, phase: job.pid.map { String(localized: "Restarting… waiting for PID \($0) to quit") } ?? String(localized: "Restarting…"),
+                  ldm: ["restart", label]) { fresh, phase in
                 try Lifecycle.restart(fresh, onPhase: phase)
             }
         case .turnOn:
-            begin(kind, job, phase: "Turning on…", ldm: ["enable", label]) { fresh, _ in
+            begin(kind, job, phase: String(localized: "Turning on…"), ldm: ["enable", label]) { fresh, _ in
                 try Launchctl.perform(.enable, on: fresh)
                 Thread.sleep(forTimeInterval: 0.5)
                 let after = Inventory.reload(fresh)
-                let summary = after.pid.map { "On · loaded and running as PID \($0)" }
-                    ?? "On · loaded · launchd starts it: \(after.definition.schedule.summaryInSentence)"
-                return ActionReport(tone: .success, summary: summary, short: "On", result: "enabled")
+                let summary = after.pid.map { String(localized: "On · loaded and running as PID \($0)") }
+                    ?? String(localized: "On · loaded · launchd starts it: \(after.definition.schedule.summaryInSentence)")
+                return ActionReport(tone: .success, summary: summary, short: String(localized: "On"), result: "enabled")
             }
         case .turnOff, .keepOff:
-            begin(kind, job, phase: job.pid.map { "Turning off… waiting for PID \($0) to quit" } ?? "Turning off…", ldm: ["disable", label]) { fresh, phase in
-                try Lifecycle.takeDown(.disable, fresh) { phase($0.replacingOccurrences(of: "Unloading", with: "Turning off… unloading")) }
+            begin(kind, job, phase: job.pid.map { String(localized: "Turning off… waiting for PID \($0) to quit") } ?? String(localized: "Turning off…"),
+                  ldm: ["disable", label]) { fresh, phase in
+                try Lifecycle.takeDown(.disable, fresh) { phase($0.replacingOccurrences(of: "Unloading", with: String(localized: "Turning off… unloading"))) }
             }
         case .load:
-            begin(kind, job, phase: "Loading…", ldm: ["load", label]) { fresh, _ in
+            begin(kind, job, phase: String(localized: "Loading…"), ldm: ["load", label]) { fresh, _ in
                 try Launchctl.perform(.load, on: fresh)
                 let after = Inventory.reload(fresh)
-                return ActionReport(tone: .success, summary: "Loaded · \(after.resultSummary)", short: "Loaded", result: "loaded")
+                return ActionReport(tone: .success, summary: String(localized: "Loaded · \(after.resultSummary)"), short: String(localized: "Loaded"), result: "loaded")
             }
         case .unload:
-            begin(kind, job, phase: "Unloading…", ldm: ["unload", label]) { fresh, phase in
+            begin(kind, job, phase: String(localized: "Unloading…"), ldm: ["unload", label]) { fresh, phase in
                 try Lifecycle.takeDown(.unload, fresh, onPhase: phase)
             }
         case .reload, .signal:
@@ -170,7 +259,7 @@ extension AppModel {
     }
 
     func sendSignal(_ signal: String, to job: Job) {
-        begin(.signal, job, phase: "Sending \(signal)…", ldm: ["signal", job.label, signal]) { fresh, _ in
+        begin(.signal, job, phase: String(localized: "Sending \(signal)…"), ldm: ["signal", job.label, signal]) { fresh, _ in
             try Lifecycle.signal(signal, job: fresh)
         }
     }
@@ -181,7 +270,8 @@ extension AppModel {
     func reload(_ job: Job, verb: String = "Saved") {
         let before = job
         let sameLabel = JobDefinition.load(url: job.definition.url, scope: job.scope).declaredLabel == job.definition.declaredLabel
-        begin(.reload, job, phase: job.pid.map { "Reloading… waiting for the old copy (PID \($0)) to quit" } ?? "Reloading…",
+        begin(.reload, job,
+              phase: job.pid.map { String(localized: "Reloading… waiting for the old copy (PID \($0)) to quit") } ?? String(localized: "Reloading…"),
               ldm: sameLabel ? ["reload", job.label] : nil, freshen: { _ in Inventory.refreshState(before) }) { old, phase in
             try Lifecycle.reload(old, new: Inventory.reload(old), verb: verb, onPhase: phase)
         }
@@ -190,7 +280,7 @@ extension AppModel {
     /// Force Quit: on its own, or to end a stop or restart that is taking too long.
     func forceQuit(_ job: Job) {
         guard let op = operations[job.id] else {
-            begin(.forceQuit, job, phase: job.pid.map { "Force quitting PID \($0)…" } ?? "Force quitting…",
+            begin(.forceQuit, job, phase: job.pid.map { String(localized: "Force quitting PID \($0)…") } ?? String(localized: "Force quitting…"),
                   ldm: ["signal", job.label, "SIGKILL"]) { fresh, phase in
                 try Lifecycle.forceQuit(fresh, onPhase: phase)
             }
@@ -199,14 +289,14 @@ extension AppModel {
         guard op.canForceQuit, !op.forceQuitSent, let target = op.pidBefore else { return }
         let id = job.id, token = op.id
         operations[id]?.forceQuitSent = true
-        operations[id]?.phase = "Force quitting PID \(target)…"
+        operations[id]?.phase = String(localized: "Force quitting PID \(target)…")
         let restore = { [weak self] (message: String) in
             guard let self, self.operations[id]?.id == token else { return }
             self.operations[id]?.forceQuitSent = false
             self.operations[id]?.phase = message
         }
-        withPrivilege(job.scope.launchctlNeedsAdmin, reason: "Force quitting “\(job.title)” needs administrator rights.",
-                      onCancel: { restore("Force Quit cancelled — still waiting for PID \(target) to quit") }) {
+        withPrivilege(job.scope.launchctlNeedsAdmin, reason: String(localized: "Force quitting “\(job.title)” needs administrator rights."),
+                      onCancel: { restore(String(localized: "Force Quit cancelled — still waiting for PID \(target) to quit")) }) {
             Task { [weak self] in
                 // Only the copy the user is waiting on: a restart may already have started a new one.
                 let outcome: Result<Bool, Error> = await Task.detached {
@@ -216,10 +306,10 @@ extension AppModel {
                 }.value
                 switch outcome {
                 case .success(true): self?.forceQuitAt[id] = Date()
-                case .success(false): restore("PID \(target) already quit")
-                case .failure(LDError.authorizationCancelled): restore("Force Quit cancelled — still waiting for PID \(target) to quit")
-                case .failure(LDError.launchctl(let f)): restore("Couldn’t force quit: \(f.explanation)")
-                case .failure(let e): restore("Couldn’t force quit: \(e.localizedDescription)")
+                case .success(false): restore(String(localized: "PID \(target) already quit"))
+                case .failure(LDError.authorizationCancelled): restore(String(localized: "Force Quit cancelled — still waiting for PID \(target) to quit"))
+                case .failure(LDError.launchctl(let f)): restore(String(localized: "Couldn’t force quit: \(f.explanation)"))
+                case .failure(let e): restore(String(localized: "Couldn’t force quit: \(e.localizedDescription)"))
                 }
             }
         }
@@ -283,7 +373,7 @@ extension AppModel {
 
     func statusTitle(_ job: Job) -> String {
         if let op = operations[job.id] { return op.kind.progressWord }
-        if isStoppedByRequest(job) { return "Stopped" }
+        if isStoppedByRequest(job) { return String(localized: "Stopped") }
         if isRecentForceQuit(job) { return JobStatus.idle.title }
         return job.status.title
     }
@@ -292,8 +382,8 @@ extension AppModel {
     func resultText(for job: Job) -> String {
         if let op = operations[job.id] { return op.kind.progressWord }
         if let o = outcomes[job.id], o.isFresh { return o.short }
-        if isStoppedByRequest(job) { return "Stopped" }
-        if isRecentForceQuit(job) { return "Force quit (SIGKILL)" }
+        if isStoppedByRequest(job) { return String(localized: "Stopped") }
+        if isRecentForceQuit(job) { return String(localized: "Force quit (SIGKILL)") }
         return job.resultSummary
     }
 
@@ -301,16 +391,32 @@ extension AppModel {
     func menuSubtitle(for job: Job) -> String {
         if let op = operations[job.id] { return op.kind.progressWord }
         if let o = outcomes[job.id], o.isFresh {
-            return o.failure != nil || o.report.tone == .failure ? "\(o.short) — open LD Manager" : o.short
+            return o.failure != nil || o.report.tone == .failure
+                ? String(localized: "\(o.short) — open LD Manager")
+                : o.short
         }
-        if isStoppedByRequest(job) { return "Stopped · back at next " + (job.scope.isDaemon ? "restart" : "login") }
-        if isRecentForceQuit(job) { return "Force quit (SIGKILL)" }
+        if isStoppedByRequest(job) {
+            return job.scope.isDaemon
+                ? String(localized: "Stopped · back at next restart")
+                : String(localized: "Stopped · back at next login")
+        }
+        if isRecentForceQuit(job) { return String(localized: "Force quit (SIGKILL)") }
         switch job.status {
-        case .running: return job.launchdState == .spawning ? "Starting · PID \(job.pid ?? 0)" : "Running · PID \(job.pid ?? 0)"
-        case .stopping: return "Stopping" + (job.pid.map { " · PID \($0)" } ?? "")
-        case .restarting: return "Restarting soon"
-        case .notLoaded: return "Not loaded · loads at " + (job.scope.isDaemon ? "boot" : "login")
-        default: return job.resultSummary + " · " + job.definition.schedule.summaryInSentence
+        case .running:
+            let pid = job.pid ?? 0
+            return job.launchdState == .spawning
+                ? String(localized: "Starting · PID \(pid)")
+                : String(localized: "Running · PID \(pid)")
+        case .stopping:
+            return job.pid.map { String(localized: "Stopping · PID \($0)") } ?? String(localized: "Stopping")
+        case .restarting:
+            return String(localized: "Restarting soon")
+        case .notLoaded:
+            return job.scope.isDaemon
+                ? String(localized: "Not loaded · loads at boot")
+                : String(localized: "Not loaded · loads at login")
+        default:
+            return "\(job.resultSummary) · \(job.definition.schedule.summaryInSentence)"
         }
     }
 
@@ -328,13 +434,13 @@ extension AppModel {
         let admin = job.scope.launchctlNeedsAdmin
         let prompts = admin && helperState != .enabled
         let op = JobOperation(kind: kind, started: Date(), pidBefore: job.pid,
-                              phase: prompts ? "Waiting for administrator rights…" : phase, layout: layout(for: job))
+                              phase: prompts ? String(localized: "Waiting for administrator rights…") : phase, layout: layout(for: job))
         operations[id] = op
         outcomes[id] = nil
         let token = op.id
-        let cancelled = ActionOutcome(kind: kind, report: ActionReport(tone: .info, summary: "Cancelled — nothing was changed",
-                                                                       short: "Cancelled", result: "cancelled"), finished: Date())
-        withPrivilege(admin, reason: "Changing the system job “\(job.title)” needs administrator rights.",
+        let cancelled = ActionOutcome(kind: kind, report: ActionReport(tone: .info, summary: String(localized: "Cancelled — nothing was changed"),
+                                                                       short: String(localized: "Cancelled"), result: "cancelled"), finished: Date())
+        withPrivilege(admin, reason: String(localized: "Changing the system job “\(job.title)” needs administrator rights."),
                       onCancel: { [weak self] in self?.finish(id, token, job, cancelled) }) { [weak self] in
             guard let self, self.operations[id]?.id == token else { return }
             self.operations[id]?.phase = phase
@@ -356,7 +462,7 @@ extension AppModel {
         Task { [weak self] in
             try? await Task.sleep(for: .seconds(1))
             guard let self, self.operations[id]?.id == token else { return }
-            AccessibilityNotification.Announcement("\(kind.progressWord.dropLast()) \(job.title)").post()
+            AccessibilityNotification.Announcement(kind.progressAnnouncement(for: job.title)).post()
         }
         if kind.waitsForExit, let target = op.pidBefore {
             // Offer Force Quit while the copy the user asked to stop is still there, and only then.
@@ -368,7 +474,8 @@ extension AppModel {
                     let stillThere = now.pid == target
                     if self.operations[id]?.canForceQuit != stillThere { self.operations[id]?.canForceQuit = stillThere }
                     if stillThere, kind == .stop, !job.restartsOnItsOwn, self.operations[id]?.forceQuitSent == false {
-                        self.operations[id]?.phase = "Still running after \(Int(Date().timeIntervalSince(current.started))) s — PID \(target) hasn’t quit."
+                        let seconds = Int(Date().timeIntervalSince(current.started))
+                        self.operations[id]?.phase = String(localized: "Still running after \(seconds) s — PID \(target) hasn’t quit.")
                     }
                     try? await Task.sleep(for: .seconds(1))
                 }
@@ -379,8 +486,9 @@ extension AppModel {
             try? await Task.sleep(for: .seconds(90))
             guard let self, self.operations[id]?.id == token else { return }
             let now = await Task.detached { Inventory.reload(job) }.value
-            var report = ActionReport(tone: .warning, summary: "Timed out waiting for launchd · state now: \(now.detail?.state ?? "not loaded")",
-                                      short: "Timed out", result: "timedOut")
+            let state = now.detail?.state ?? String(localized: "not loaded")
+            var report = ActionReport(tone: .warning, summary: String(localized: "Timed out waiting for launchd · state now: \(state)"),
+                                      short: String(localized: "Timed out"), result: "timedOut")
             report.timedOut = true
             report.offerForceQuit = now.pid != nil
             self.finish(id, token, job, ActionOutcome(kind: kind, report: report, finished: Date()))
@@ -400,20 +508,22 @@ extension AppModel {
                 }.value
                 outcome = ActionOutcome(kind: kind, report: report, finished: Date())
             } catch LDError.launchctl(let f) {
-                outcome = ActionOutcome(kind: kind, report: ActionReport(tone: .failure, summary: "Couldn’t \(kind.verb) it: \(f.explanation)",
-                                                                         short: "Couldn’t \(kind.verb)", result: "failed"),
+                outcome = ActionOutcome(kind: kind, report: ActionReport(tone: .failure, summary: kind.failureSummary(f.explanation),
+                                                                         short: kind.shortFailure, result: "failed"),
                                         finished: Date(), failure: f)
             } catch LDError.authorizationCancelled {
                 // A later prompt in a multi-step action may come after earlier steps changed something.
                 let now = await Task.detached { Inventory.reload(job) }.value
                 let changed = now.isLoaded != job.isLoaded || now.isDisabled != job.isDisabled || now.pid != job.pid
                 let report = changed
-                    ? ActionReport(tone: .warning, summary: "Cancelled partway · it’s now \(now.status.title.lowercased())", short: "Cancelled", result: "cancelled")
-                    : ActionReport(tone: .info, summary: "Cancelled — nothing was changed", short: "Cancelled", result: "cancelled")
+                    ? ActionReport(tone: .warning, summary: String(localized: "Cancelled partway · it’s now \(now.status.title.lowercased())"),
+                                   short: String(localized: "Cancelled"), result: "cancelled")
+                    : ActionReport(tone: .info, summary: String(localized: "Cancelled — nothing was changed"),
+                                   short: String(localized: "Cancelled"), result: "cancelled")
                 outcome = ActionOutcome(kind: kind, report: report, finished: Date())
             } catch {
-                outcome = ActionOutcome(kind: kind, report: ActionReport(tone: .failure, summary: "Couldn’t \(kind.verb) it: \(error.localizedDescription)",
-                                                                         short: "Couldn’t \(kind.verb)", result: "failed"), finished: Date())
+                outcome = ActionOutcome(kind: kind, report: ActionReport(tone: .failure, summary: kind.failureSummary(error.localizedDescription),
+                                                                         short: kind.shortFailure, result: "failed"), finished: Date())
             }
             outcome.commands = log.commands
             self?.finish(id, token, job, outcome)
@@ -431,7 +541,9 @@ extension AppModel {
         if forceQuitSent, outcome.report.tone == .success, ["stopped", "unloaded"].contains(outcome.report.result) {
             var r = Lifecycle.report(.forceQuit(pid: job.pid), job: job, wording: .app)
             if outcome.report.result == "unloaded" {
-                r.summary += " · stays stopped until \(Lifecycle.Wording.app.until(job))"
+                r.summary = job.scope.isDaemon
+                    ? String(localized: "\(r.summary) · stays stopped until you click Start or restart the Mac")
+                    : String(localized: "\(r.summary) · stays stopped until you click Start or log in again")
                 r.result = "unloaded"
             }
             outcome.report = r
@@ -449,7 +561,9 @@ extension AppModel {
         // Inline in the inspector when it shows this job; otherwise an alert says what failed.
         let shownInInspector = showInspector && (sidebar == .problems ? selectedProblemID == id : selectedJobID == id && sidebar != .recent)
         if outcome.report.tone == .failure && !shownInInspector {
-            errorMessage = "Couldn’t \(outcome.kind.verb) “\(job.title)”. " + (outcome.failure.map { "\($0.explanation)\n\n\($0.details)" } ?? outcome.report.summary)
+            let title = outcome.kind.failureAlertTitle(job.title)
+            let detail = outcome.failure.map { "\($0.explanation)\n\n\($0.details)" } ?? outcome.report.summary
+            errorMessage = String(localized: "\(title) \(detail)")
         }
         AccessibilityNotification.Announcement("\(job.title): \(outcome.report.summary)").post()
 
@@ -494,6 +608,6 @@ enum AdminLDM {
             .filter { !$0.hasPrefix("__ldm_status=") && !$0.trimmingCharacters(in: .whitespaces).isEmpty }
             .map { $0.replacingOccurrences(of: "error: ", with: "") }
             .joined(separator: " ")
-        throw LDError.launchd(message.isEmpty ? "ldm failed." : message)
+        throw LDError.launchd(message.isEmpty ? String(localized: "ldm failed.") : message)
     }
 }

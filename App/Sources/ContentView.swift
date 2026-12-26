@@ -25,7 +25,7 @@ struct ContentView: View {
             EditorView(target: target)
                 .environment(model)
         }
-        .confirmationDialog(model.confirmTrash.map { "Move \($0.title) to the Trash?" } ?? "",
+        .confirmationDialog(model.confirmTrash.map { String(localized: "Move \($0.title) to the Trash?") } ?? "",
                             isPresented: Binding(get: { model.confirmTrash != nil }, set: { if !$0 { model.confirmTrash = nil } }),
                             titleVisibility: .visible, presenting: model.confirmTrash) { job in
             Button("Unload and Move to Trash", role: .destructive) { model.trash(job) }
@@ -80,7 +80,9 @@ struct ContentView: View {
                 .help("Start (⌘R)")
                 .disabled(job.map { !model.canStart($0) } ?? true)
             Button { if let job { model.perform(.stop, on: job) } } label: { Label("Stop", systemImage: "stop.fill") }
-                .help(job?.isAppleKeepAlive == true ? "launchd keeps this Apple job running; it can’t be stopped here. Restart is available." : "Stop (⌘.)")
+                .help(job?.isAppleKeepAlive == true
+                      ? String(localized: "launchd keeps this Apple job running; it can’t be stopped here. Restart is available.")
+                      : String(localized: "Stop (⌘.)"))
                 .disabled(job.map { !model.canStop($0) } ?? true)
             Button { if let job { model.perform(.restart, on: job) } } label: { Label("Restart", systemImage: "arrow.clockwise") }
                 .help("Restart (⇧⌘R)")
@@ -213,7 +215,10 @@ struct JobTableView: View {
                 ProgressView("Reading launchd…")
             } else if rows.isEmpty {
                 if model.search.isEmpty {
-                    ContentUnavailableView("No Jobs", systemImage: "tray", description: Text(model.sidebar == .apple ? "Loading Apple’s jobs…" : "Nothing is installed here."))
+                    ContentUnavailableView("No Jobs", systemImage: "tray",
+                                           description: Text(model.sidebar == .apple
+                                                             ? String(localized: "Loading Apple’s jobs…")
+                                                             : String(localized: "Nothing is installed here.")))
                 } else {
                     ContentUnavailableView.search(text: model.search)
                 }
@@ -247,23 +252,23 @@ struct JobMenu: View {
     let job: Job
 
     var body: some View {
-        Button(job.status == .restarting ? "Start Now" : "Start", systemImage: "play") { model.start(job) }.disabled(!model.canStart(job))
+        Button(job.status == .restarting ? String(localized: "Start Now") : String(localized: "Start"), systemImage: "play") { model.start(job) }.disabled(!model.canStart(job))
         Button("Stop", systemImage: "stop") { model.perform(.stop, on: job) }.disabled(!model.canStop(job))
         Button("Force Quit", systemImage: "xmark.octagon") { model.forceQuit(job) }.disabled(!model.canForceQuit(job))
         Button("Restart", systemImage: "arrow.clockwise") { model.perform(.restart, on: job) }.disabled(!model.canRestart(job))
         SignalMenu(job: job)
         Divider()
         if !job.scope.isReadOnly {
-            Button(job.isDisabled ? "Enable" : "Disable", systemImage: job.isDisabled ? "power" : "pause.circle") { model.setActive(job.isDisabled, job) }
+            Button(job.isDisabled ? String(localized: "Enable") : String(localized: "Disable"), systemImage: job.isDisabled ? "power" : "pause.circle") { model.setActive(job.isDisabled, job) }
                 .disabled(model.isBusy(job))
-            Button(job.isLoaded ? "Unload" : "Load", systemImage: job.isLoaded ? "eject" : "tray.and.arrow.down") {
+            Button(job.isLoaded ? String(localized: "Unload") : String(localized: "Load"), systemImage: job.isLoaded ? "eject" : "tray.and.arrow.down") {
                 model.perform(job.isLoaded ? .unload : .load, on: job)
             }
             .disabled(model.isBusy(job))
             Button("Edit…", systemImage: "pencil") { model.editorTarget = .edit(job) }
         }
         Divider()
-        Button(model.pinned.contains(job.label) ? "Unpin from Menu Bar" : "Pin to Menu Bar", systemImage: "pin") { model.togglePin(job) }
+        Button(model.pinned.contains(job.label) ? String(localized: "Unpin from Menu Bar") : String(localized: "Pin to Menu Bar"), systemImage: "pin") { model.togglePin(job) }
         Button("Reveal in Finder", systemImage: "folder") { model.reveal(job) }
         Button("Copy Label", systemImage: "doc.on.doc") { model.copyLabel(job) }
         if !job.scope.isReadOnly {
@@ -317,22 +322,22 @@ struct HelperFooter: View {
 
     var text: String {
         switch model.helperState {
-        case .enabled: "Helper approved · no password prompts"
-        case .needsApproval: "Helper waiting for your approval"
-        case .broken: "Helper not responding"
-        case .notInstalled, .notBundled: "System changes ask for your password"
-        case .unsigned: "Unsigned build · system changes ask for your password"
+        case .enabled: String(localized: "Helper approved · no password prompts")
+        case .needsApproval: String(localized: "Helper waiting for your approval")
+        case .broken: String(localized: "Helper not responding")
+        case .notInstalled, .notBundled: String(localized: "System changes ask for your password")
+        case .unsigned: String(localized: "Unsigned build · system changes ask for your password")
         }
     }
 
     var help: String {
         switch model.helperState {
-        case .enabled: "LD Manager’s helper handles system daemons and Login Items checks without asking for your password."
-        case .needsApproval: "Turn on LD Manager under System Settings → General → Login Items → \(LoginItemsWording.section)."
-        case .notInstalled: "Install the helper once to stop password prompts for system daemons and Login Items checks."
-        case .notBundled: "This build doesn’t include the helper. Build with scripts/build-app.sh."
-        case .broken: "macOS lists the helper as approved, but it doesn’t answer, usually because LD Manager moved since it was installed. Repair registers it again from this copy."
-        case .unsigned: "The helper needs the app signed with a Developer ID or Apple Development certificate."
+        case .enabled: String(localized: "LD Manager’s helper handles system daemons and Login Items checks without asking for your password.")
+        case .needsApproval: String(localized: "Turn on LD Manager under System Settings → General → Login Items → \(LoginItemsWording.section).")
+        case .notInstalled: String(localized: "Install the helper once to stop password prompts for system daemons and Login Items checks.")
+        case .notBundled: String(localized: "This build doesn’t include the helper. Build with scripts/build-app.sh.")
+        case .broken: String(localized: "macOS lists the helper as approved, but it doesn’t answer, usually because LD Manager moved since it was installed. Repair registers it again from this copy.")
+        case .unsigned: String(localized: "The helper needs the app signed with a Developer ID or Apple Development certificate.")
         }
     }
 }

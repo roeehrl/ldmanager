@@ -101,7 +101,7 @@ final class AppUpdater: NSObject, SPUUpdaterDelegate, SPUStandardUserDriverDeleg
     nonisolated func updater(_ updater: SPUUpdater, mayPerform updateCheck: SPUUpdateCheck) throws {
         if UserDefaults.standard.bool(forKey: "UpdatesDisabled") {
             throw NSError(domain: "io.github.roeehrl.ldmanager", code: 1,
-                          userInfo: [NSLocalizedDescriptionKey: "Updates are turned off on this Mac by your administrator."])
+                          userInfo: [NSLocalizedDescriptionKey: String(localized: "Updates are turned off on this Mac by your administrator.")])
         }
     }
 

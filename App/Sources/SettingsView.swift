@@ -19,10 +19,10 @@ struct SettingsView: View {
                 Toggle("Show in menu bar", isOn: $showInMenuBar)
                     .disabled(!showInDock)
                 Text(!showInDock
-                     ? "LD Manager lives in the menu bar. Its Dock icon appears only while a window is open."
+                     ? String(localized: "LD Manager lives in the menu bar. Its Dock icon appears only while a window is open.")
                      : !showInMenuBar
-                     ? "Open LD Manager from the Dock or the Applications folder. Problems and pinned jobs aren’t shown in the menu bar."
-                     : "Turn one off to keep LD Manager only in the menu bar or only in the Dock.")
+                     ? String(localized: "Open LD Manager from the Dock or the Applications folder. Problems and pinned jobs aren’t shown in the menu bar.")
+                     : String(localized: "Turn one off to keep LD Manager only in the menu bar or only in the Dock."))
                     .font(.caption).foregroundStyle(.secondary)
             }
             Section("Software Update") {
@@ -35,15 +35,15 @@ struct SettingsView: View {
                 LabeledContent("Version", value: updater.version)
                 LabeledContent("Last checked") {
                     HStack {
-                        Text(updater.lastCheck.map { $0.formatted(.relative(presentation: .named)) } ?? "Never")
+                        Text(updater.lastCheck.map { $0.formatted(.relative(presentation: .named)) } ?? String(localized: "Never"))
                             .foregroundStyle(.secondary)
                         Button("Check Now") { updater.checkForUpdates() }
                             .disabled(!updater.canCheck)
                     }
                 }
                 Text(updater.isManaged
-                     ? "Managed by your organization."
-                     : "Once a day LD Manager asks GitHub whether a newer version exists. Updates must carry the project’s signature, and install when you quit or when LD Manager is idle in the menu bar. Nothing else is sent.")
+                     ? String(localized: "Managed by your organization.")
+                     : String(localized: "Once a day LD Manager asks GitHub whether a newer version exists. Updates must carry the project’s signature, and install when you quit or when LD Manager is idle in the menu bar. Nothing else is sent."))
                     .font(.caption).foregroundStyle(.secondary)
             }
             Section("Job list") {
@@ -75,8 +75,8 @@ struct SettingsView: View {
                     Text(cliStatus.description).foregroundStyle(.secondary)
                 }
                 HStack {
-                    Button(cliStatus.isInstalled ? "Reinstall" : "Install ldm in /usr/local/bin") {
-                        model.withPrivilege(true, reason: "Installing ldm in /usr/local/bin needs administrator rights.") {
+                    Button(cliStatus.isInstalled ? String(localized: "Reinstall") : String(localized: "Install ldm in /usr/local/bin")) {
+                        model.withPrivilege(true, reason: String(localized: "Installing ldm in /usr/local/bin needs administrator rights.")) {
                             Task {
                                 cliError = await Task.detached { CLIInstaller.install() }.value
                                 cliStatus = CLIInstaller.status
@@ -91,7 +91,9 @@ struct SettingsView: View {
                 if let cliError {
                     Label(cliError, systemImage: "exclamationmark.triangle.fill").font(.caption).foregroundStyle(.orange)
                 }
-                Text("Links to the copy inside the app, so it updates with the app." + (model.helperState == .enabled ? "" : " Asks for your password."))
+                Text(model.helperState == .enabled
+                     ? String(localized: "Links to the copy inside the app, so it updates with the app.")
+                     : String(localized: "Links to the copy inside the app, so it updates with the app. Asks for your password."))
                     .font(.caption).foregroundStyle(.secondary)
             }
             Section("Backups") {
@@ -120,9 +122,9 @@ enum CLIInstaller {
         var isInstalled: Bool { if case .notInstalled = self { false } else { true } }
         var description: String {
             switch self {
-            case .notInstalled: "Not installed"
-            case .linked: "Installed at \(CLIInstaller.linkPath)"
-            case .other(let p): "Another ldm is at \(p)"
+            case .notInstalled: String(localized: "Not installed")
+            case .linked: String(localized: "Installed at \(CLIInstaller.linkPath)")
+            case .other(let p): String(localized: "Another ldm is at \(p)")
             }
         }
     }
@@ -136,7 +138,7 @@ enum CLIInstaller {
 
     /// nil on success, otherwise what went wrong.
     static func install() -> String? {
-        guard let src = bundledPath else { return "This build doesn’t include ldm." }
+        guard let src = bundledPath else { return String(localized: "This build doesn’t include ldm.") }
         do {
             try Privileged.linkCommandLineTool(src)
             return nil

@@ -11,7 +11,9 @@ struct MenuBarView: View {
             HStack {
                 Text("LD Manager").fontWeight(.semibold)
                 Spacer()
-                Text("\(model.jobs.filter { $0.pid != nil }.count) running · \(model.jobs.count) jobs")
+                let running = model.jobs.filter { $0.pid != nil }.count
+                let total = String(localized: "\(model.jobs.count) jobs")
+                Text("\(running) running · \(total)")
                     .font(.caption).foregroundStyle(.secondary)
             }
             .padding(.horizontal, 4)
@@ -21,7 +23,7 @@ struct MenuBarView: View {
                     HStack(spacing: 10) {
                         Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.orange)
                         VStack(alignment: .leading, spacing: 1) {
-                            Text("\(model.diagnoses.count) problem\(model.diagnoses.count == 1 ? "" : "s")").fontWeight(.semibold)
+                            Text("\(model.diagnoses.count) problems").fontWeight(.semibold)
                             Text("\(first.job.title): \(first.primary?.headline.lowercasedFirst ?? "")").font(.caption).foregroundStyle(.secondary).lineLimit(1)
                         }
                         Spacer()
@@ -74,9 +76,13 @@ struct MenuBarView: View {
                     HStack(spacing: 10) {
                         Image(systemName: "arrow.down.circle.fill").foregroundStyle(Color.accentColor)
                         VStack(alignment: .leading, spacing: 1) {
-                            Text(updater.stagedVersion != nil ? "LD Manager \(version) is ready" : "LD Manager \(version) is available")
+                            Text(updater.stagedVersion != nil
+                                 ? String(localized: "LD Manager \(version) is ready")
+                                 : String(localized: "LD Manager \(version) is available"))
                                 .fontWeight(.semibold)
-                            Text(updater.stagedVersion != nil ? "Installs when you quit · click to restart now" : "Click to see what’s new and install")
+                            Text(updater.stagedVersion != nil
+                                 ? String(localized: "Installs when you quit · click to restart now")
+                                 : String(localized: "Click to see what’s new and install"))
                                 .font(.caption).foregroundStyle(.secondary)
                         }
                         Spacer()
@@ -104,7 +110,7 @@ struct MenuBarView: View {
         .frame(width: 340)
     }
 
-    func menuButton(_ title: String, shortcut: String, action: @escaping () -> Void) -> some View {
+    func menuButton(_ title: LocalizedStringKey, shortcut: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             HStack {
                 Text(title)
