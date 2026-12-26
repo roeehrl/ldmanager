@@ -1,0 +1,23 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "NSAppleEventsUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LD Manager asks macOS for administrator rights to manage system daemons."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LD Manager 需要请求 macOS 管理员权限以管理系统守护进程。"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

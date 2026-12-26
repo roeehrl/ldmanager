@@ -71,7 +71,9 @@ struct DoctorView: View {
                     ContentUnavailableView {
                         Label("Nothing Needs Attention", systemImage: "checkmark.seal")
                     } description: {
-                        Text("You dismissed \(model.dismissedDiagnoses.count == 1 ? "the only problem" : "every problem"). Dismissed problems don’t count in the menu bar.")
+                        Text(model.dismissedDiagnoses.count == 1
+                             ? String(localized: "You dismissed the only problem. Dismissed problems don’t count in the menu bar.")
+                             : String(localized: "You dismissed every problem. Dismissed problems don’t count in the menu bar."))
                     } actions: {
                         Button("Show Dismissed") { showDismissed = true }
                     }
@@ -95,16 +97,18 @@ struct DoctorView: View {
                         Toggle(isOn: $showDismissed) {
                             Label("Show Dismissed (\(model.dismissedDiagnoses.count))", systemImage: "archivebox")
                         }
-                        .help(showDismissed ? "Hide the problems you dismissed" : "Also list the \(model.dismissedDiagnoses.count) problem\(model.dismissedDiagnoses.count == 1 ? "" : "s") you dismissed")
+                        .help(showDismissed
+                              ? String(localized: "Hide the problems you dismissed")
+                              : String(localized: "Also list the \(model.dismissedDiagnoses.count) problems you dismissed"))
                     }
                 }
                 ToolbarItem {
                     Button { model.checkLoginItems() } label: {
-                        Label(model.isCheckingBackground ? "Checking Login Items…" : "Check Login Items…", systemImage: "person.badge.key")
+                        Label(model.isCheckingBackground ? String(localized: "Checking Login Items…") : String(localized: "Check Login Items…"), systemImage: "person.badge.key")
                     }
                     .disabled(model.isCheckingBackground)
-                    .help(model.background.map { "Login Items last read \($0.date.formatted(.relative(presentation: .named))). Checking again asks for your password." }
-                          ?? "Also check \(LoginItemsWording.section). macOS asks for your password.")
+                    .help(model.background.map { String(localized: "Login Items last read \($0.date.formatted(.relative(presentation: .named))). Checking again asks for your password.") }
+                          ?? String(localized: "Also check \(LoginItemsWording.section). macOS asks for your password."))
                 }
                 ToolbarItem {
                     Button { Task { await model.refresh() } } label: { Label("Check Again", systemImage: "arrow.clockwise") }
@@ -164,8 +168,8 @@ struct ProblemGlyph: View {
     }
 
     var title: String {
-        if row.dismissed { return "Dismissed" }
-        return row.diagnosis.worst == .error ? "Error" : "Warning"
+        if row.dismissed { return String(localized: "Dismissed") }
+        return row.diagnosis.worst == .error ? String(localized: "Error") : String(localized: "Warning")
     }
 }
 
@@ -204,10 +208,10 @@ struct ProblemDetail: View {
                 }
 
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 110), spacing: 10)], spacing: 10) {
-                    StatCard(title: "Last result", value: job.lastExit.map { $0 == 0 ? "OK" : ($0 < 0 ? ExitCode.short($0) : "Exit \($0)") } ?? "—",
+                    StatCard(title: "Last result", value: job.lastExit.map { $0 == 0 ? String(localized: "OK") : ($0 < 0 ? ExitCode.short($0) : String(localized: "Exit \($0)")) } ?? "—",
                              note: job.lastExit.map { ExitCode.short($0) } ?? job.status.title, alert: (job.lastExit ?? 0) != 0)
                     StatCard(title: "Launches since load", value: job.runs.map { $0.formatted() } ?? "—", note: job.definition.schedule.summary, alert: false)
-                    StatCard(title: "launchd state", value: job.detail?.state?.capitalized ?? (job.isLoaded ? "Loaded" : "Not loaded"), note: job.status.title, alert: false)
+                    StatCard(title: "launchd state", value: job.detail?.state?.capitalized ?? (job.isLoaded ? String(localized: "Loaded") : String(localized: "Not loaded")), note: job.status.title, alert: false)
                 }
 
                 VStack(alignment: .leading, spacing: 8) {
@@ -268,6 +272,8 @@ struct ProblemDetail: View {
                     }
                 }
 
+                SauberRow(job: job)
+
                 if let raw = job.detail?.raw, !raw.isEmpty {
                     DisclosureGroup("Evidence — launchctl print") {
                         Text(evidence(raw))
@@ -309,7 +315,7 @@ struct ProblemDetail: View {
 }
 
 struct StatCard: View {
-    let title: String
+    let title: LocalizedStringKey
     let value: String
     let note: String
     let alert: Bool
@@ -355,7 +361,7 @@ struct RecentChangesView: View {
                 }
                 .width(150)
             }
-            .confirmationDialog(confirmRestore.map { "Restore \(Job.title(for: $0.label)) to this version?" } ?? "",
+            .confirmationDialog(confirmRestore.map { String(localized: "Restore \(Job.title(for: $0.label)) to this version?") } ?? "",
                                 isPresented: Binding(get: { confirmRestore != nil }, set: { if !$0 { confirmRestore = nil } }),
                                 titleVisibility: .visible, presenting: confirmRestore) { b in
                 Button("Restore") { model.restore(b) }

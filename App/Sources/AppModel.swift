@@ -130,7 +130,7 @@ final class AppModel {
 
     /// Reads Background Task Management: silently through the helper, otherwise macOS prompts.
     func checkLoginItems() {
-        withPrivilege(true, reason: "Checking \(LoginItemsWording.section) needs administrator rights.") { [weak self] in
+        withPrivilege(true, reason: String(localized: "Checking \(LoginItemsWording.section) needs administrator rights.")) { [weak self] in
             self?.readLoginItems()
         }
     }
@@ -314,13 +314,13 @@ final class AppModel {
             startApprovalPolling()
         case .notBundled:
             dropPendingPrivileged()
-            errorMessage = "macOS couldn’t find LD Manager’s helper in this copy of the app. Build it with scripts/build-app.sh, or move the app to Applications and try again."
+            errorMessage = String(localized: "macOS couldn’t find LD Manager’s helper in this copy of the app. Build it with scripts/build-app.sh, or move the app to Applications and try again.")
         case .unsigned:
             dropPendingPrivileged()
-            errorMessage = "The helper needs LD Manager signed with a Developer ID or Apple Development certificate."
+            errorMessage = String(localized: "The helper needs LD Manager signed with a Developer ID or Apple Development certificate.")
         case .notInstalled:
             dropPendingPrivileged()
-            errorMessage = "macOS didn’t register the helper. Try again, or remove LD Manager from \(LoginItemsWording.section) and retry."
+            errorMessage = String(localized: "macOS didn’t register the helper. Try again, or remove LD Manager from \(LoginItemsWording.section) and retry.")
         case .broken:
             let action = pendingPrivileged
             pendingPrivileged = nil
@@ -419,7 +419,7 @@ final class AppModel {
 
     func uninstallHelper() {
         Task {
-            do { try await helperService.unregister() } catch { errorMessage = "Couldn’t remove the helper: \(error.localizedDescription)" }
+            do { try await helperService.unregister() } catch { errorMessage = String(localized: "Couldn’t remove the helper: \(error.localizedDescription)") }
             helperSetupPhase = .idle
             updateHelperState()
             helperRevoked = false
@@ -433,6 +433,60 @@ final class AppModel {
 
     func loadApple() async {
         appleJobs = await Task.detached { Inventory.load(.init(scopes: [.appleAgent, .appleDaemon], details: false)) }.value
+    }
+
+    /// The label from a link that matched no job.
+    var linkNotFound: String?
+    /// The job a link selected, until the table has scrolled to it.
+    var scrollToJobID: Job.ID?
+
+    /// Shows what an `ldmanager://` link names. Never changes a job.
+    func open(_ url: URL) {
+        guard let link = IncomingLink(url) else { return }
+        NSApp.activate()
+        // Leave an open editor or question alone: the user may have unsaved work in it.
+        guard !isSheetOpen else { return }
+        Task {
+            for _ in 0..<100 where !hasLoaded { try? await Task.sleep(for: .milliseconds(100)) }
+            guard !isSheetOpen else { return }
+            linkNotFound = nil
+            switch link {
+            case .job(let label, let scope): await showJob(label, scope)
+            case .doctor(let label): showProblem(label)
+            }
+        }
+    }
+
+    private func showJob(_ label: String, _ scope: IncomingLink.Scope?) async {
+        search = ""
+        func find() -> Job? { allJobs.first { $0.label == label && scope?.contains($0.scope) != false } }
+        if find() == nil && appleJobs.isEmpty && (scope == nil || scope == .apple) { await loadApple() }
+        if let job = find() {
+            sidebar = job.scope.isApple ? .apple : .scope(job.scope)
+            selectedJobID = job.id
+            scrollToJobID = job.id
+            showInspector = true
+        } else {
+            switch scope {
+            case .apple: sidebar = .apple
+            case .allUsers: sidebar = .scope(.allUsers)
+            case .system: sidebar = .scope(.system)
+            case .user, nil: sidebar = .scope(.user)
+            }
+            linkNotFound = label
+        }
+    }
+
+    /// A job without a problem opens in its list instead.
+    private func showProblem(_ label: String?) {
+        guard let label else { sidebar = .problems; return }
+        if let d = diagnoses.first(where: { $0.job.label == label }) {
+            sidebar = .problems
+            selectedProblemID = d.id
+            showInspector = true
+        } else {
+            Task { await showJob(label, nil) }
+        }
     }
 
     var allJobs: [Job] { jobs + appleJobs }
@@ -454,10 +508,14 @@ final class AppModel {
 
     var title: String {
         switch sidebar {
-        case .problems: "Problems"
-        case .recent: "Recent Changes"
-        case .scope(let s): s.title
-        case .apple: "Apple"
+        case .problems: String(localized: "Problems")
+        case .recent: String(localized: "Recent Changes")
+        case .scope(.user): String(localized: "My Agents")
+        case .scope(.allUsers): String(localized: "All Users’ Agents")
+        case .scope(.system): String(localized: "System Daemons")
+        case .scope(.appleAgent): String(localized: "Apple Agents")
+        case .scope(.appleDaemon): String(localized: "Apple Daemons")
+        case .apple: String(localized: "Apple")
         case .group(let g): g.prefix(1).uppercased() + g.dropFirst()
         }
     }
@@ -491,13 +549,19 @@ final class AppModel {
 
     var subtitle: String {
         switch sidebar {
-        case .problems: return diagnoses.isEmpty ? "Everything looks fine" : "\(diagnoses.count) job\(diagnoses.count == 1 ? "" : "s") need attention"
-        case .recent: return "\(backups.count) backup\(backups.count == 1 ? "" : "s")"
+        case .problems:
+            return diagnoses.isEmpty
+                ? String(localized: "Everything looks fine")
+                : String(localized: "\(diagnoses.count) jobs need attention")
+        case .recent:
+            return String(localized: "\(backups.count) backups")
         default:
             let list = visibleJobs
             let problemIDs = Set(diagnoses.map(\.id))
             let attention = list.filter { problemIDs.contains($0.id) }.count
-            return "\(list.count) job\(list.count == 1 ? "" : "s")" + (attention > 0 ? " · \(attention) need\(attention == 1 ? "s" : "") attention" : "")
+            let total = String(localized: "\(list.count) jobs")
+            guard attention > 0 else { return total }
+            return String(localized: "\(total) · \(attention) need attention")
         }
     }
 
@@ -529,7 +593,7 @@ final class AppModel {
 
     /// Runs a root operation off the main thread (helper, or an admin prompt without it).
     private func privileged(_ body: @escaping @Sendable () throws -> Void) {
-        withPrivilege(true, reason: "This fix needs administrator rights.") { [weak self] in
+        withPrivilege(true, reason: String(localized: "This fix needs administrator rights.")) { [weak self] in
             self?.privilegedNow(body)
         }
     }
@@ -545,7 +609,7 @@ final class AppModel {
     private func run(_ argv: [String]) {
         Task {
             let r = await Task.detached { Shell.run(argv[0], Array(argv.dropFirst())) }.value
-            if !r.succeeded { errorMessage = r.message.isEmpty ? "The command failed." : r.message }
+            if !r.succeeded { errorMessage = r.message.isEmpty ? String(localized: "The command failed.") : r.message }
             await refresh()
         }
     }
@@ -553,12 +617,12 @@ final class AppModel {
     // MARK: Dismissing problems
 
     func dismiss(_ diagnosis: Diagnosis) {
-        do { try Dismissals.dismiss(diagnosis) } catch { errorMessage = "Couldn’t dismiss it: \(error.localizedDescription)" }
+        do { try Dismissals.dismiss(diagnosis) } catch { errorMessage = String(localized: "Couldn’t dismiss it: \(error.localizedDescription)") }
         Task { await refresh() }
     }
 
     func restore(_ diagnosis: Diagnosis) {
-        do { try Dismissals.restore(label: diagnosis.job.label) } catch { errorMessage = "Couldn’t restore it: \(error.localizedDescription)" }
+        do { try Dismissals.restore(label: diagnosis.job.label) } catch { errorMessage = String(localized: "Couldn’t restore it: \(error.localizedDescription)") }
         Task { await refresh() }
     }
 
@@ -576,7 +640,7 @@ final class AppModel {
     }
 
     func trash(_ job: Job) {
-        withPrivilege(job.scope.fileNeedsAdmin, reason: "Removing “\(job.title)” from /Library needs administrator rights.") { [weak self] in
+        withPrivilege(job.scope.fileNeedsAdmin, reason: String(localized: "Removing “\(job.title)” from /Library needs administrator rights.")) { [weak self] in
             self?.trashNow(job)
         }
     }
@@ -596,17 +660,17 @@ final class AppModel {
     var pinnedJobs: [Job] { jobs.filter { pinned.contains($0.label) }.sorted { $0.title < $1.title } }
 
     func restore(_ backup: PlistEditor.Backup) {
-        guard let path = backup.originalPath else { errorMessage = "This backup doesn’t record where it came from."; return }
+        guard let path = backup.originalPath else { errorMessage = String(localized: "This backup doesn’t record where it came from."); return }
         let url = URL(fileURLWithPath: path)
         let scope = JobScope.editable.first { url.deletingLastPathComponent().path == $0.directory.path } ?? .user
-        withPrivilege(scope.fileNeedsAdmin, reason: "Restoring a job in /Library needs administrator rights.") { [weak self] in
+        withPrivilege(scope.fileNeedsAdmin, reason: String(localized: "Restoring a job in /Library needs administrator rights.")) { [weak self] in
             self?.restoreNow(backup, to: url, scope: scope)
         }
     }
 
     private func restoreNow(_ backup: PlistEditor.Backup, to url: URL, scope: JobScope) {
         if let job = jobs.first(where: { $0.definition.url == url }), let op = operations[job.id] {
-            errorMessage = "Wait for \(op.kind.verb) to finish, then restore “\(job.title)”."
+            errorMessage = op.kind.waitToRestore(job.title)
             return
         }
         Task {

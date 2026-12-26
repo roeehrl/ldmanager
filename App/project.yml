@@ -1,6 +1,7 @@
 name: LDManager
 options:
   bundleIdPrefix: io.github.roeehrl
+  developmentLanguage: en
   deploymentTarget:
     macOS: "15.0"
   createIntermediateGroups: true
@@ -28,6 +29,10 @@ targets:
     info:
       path: Info.plist
       properties:
+        CFBundleURLTypes:
+          - CFBundleURLName: io.github.roeehrl.ldmanager
+            CFBundleTypeRole: Viewer
+            CFBundleURLSchemes: [ldmanager]
         SUFeedURL: https://roeehrl.github.io/ldmanager/appcast.xml
         SUPublicEDKey: "zTlAX/bV2AFHecDNaxE6yFBr6TZrpow+SNQ89NrVj60="
         SUEnableAutomaticChecks: true
@@ -42,13 +47,15 @@ targets:
       base:
         PRODUCT_NAME: LD Manager
         PRODUCT_BUNDLE_IDENTIFIER: io.github.roeehrl.ldmanager
-        MARKETING_VERSION: "0.1.5"
-        CURRENT_PROJECT_VERSION: "6"
+        MARKETING_VERSION: "0.1.6"
+        CURRENT_PROJECT_VERSION: "7"
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_CFBundleDisplayName: LD Manager
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.developer-tools
         INFOPLIST_KEY_NSHumanReadableCopyright: "MIT License"
         INFOPLIST_KEY_NSAppleEventsUsageDescription: "LD Manager asks macOS for administrator rights to manage system daemons."
+        SWIFT_EMIT_LOC_STRINGS: YES
+        LOCALIZATION_PREFERS_STRING_CATALOGS: YES
         ENABLE_HARDENED_RUNTIME: YES
         ENABLE_APP_SANDBOX: NO
         CODE_SIGN_STYLE: Manual

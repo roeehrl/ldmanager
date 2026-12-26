@@ -100,11 +100,12 @@ jobs:
       - name: Start the app
         run: |
           mkdir -p shots && ditto -x -k app.zip .
-          for view in apple problems; do
-            open "LD Manager.app" --args -demoSidebar $view -demoSelect com.apple.Finder
+          for shot in "apple en" "problems en" "problems zh-Hans"; do
+            read -r view language <<< "$shot"
+            open "LD Manager.app" --args -demoSidebar "$view" -AppleLanguages "($language)"
             sleep 25
             pgrep -x "LD Manager"
-            screencapture -x "shots/$view.png"
+            screencapture -x "shots/$view-$language.png"
             pkill -x "LD Manager"
             sleep 2
           done
