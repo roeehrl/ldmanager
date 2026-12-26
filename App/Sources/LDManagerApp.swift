@@ -64,7 +64,7 @@ struct JobCommands: Commands {
         }
         CommandMenu("Job") {
             let job = model.selectedJob
-            Button(job?.status == .restarting ? "Start Now" : "Start") { if let job { model.start(job) } }
+            Button(job?.status == .restarting ? String(localized: "Start Now") : String(localized: "Start")) { if let job { model.start(job) } }
                 .keyboardShortcut("r")
                 .disabled(job.map { !model.canStart($0) } ?? true)
             Button("Stop") { if let job { model.perform(.stop, on: job) } }
@@ -79,7 +79,7 @@ struct JobCommands: Commands {
             // Menu bar commands don't inherit the windows' environment; without this, any shortcut crashes.
             if let job { SignalMenu(job: job).environment(model) }
             Divider()
-            Button(job?.isDisabled == true ? "Enable" : "Disable") {
+            Button(job?.isDisabled == true ? String(localized: "Enable") : String(localized: "Disable")) {
                 if let job { model.setActive(job.isDisabled, job) }
             }
             .keyboardShortcut("e", modifiers: [.command, .shift])
@@ -90,7 +90,7 @@ struct JobCommands: Commands {
             Button("Reveal in Finder") { if let job { model.reveal(job) } }
                 .keyboardShortcut("r", modifiers: [.command, .option])
                 .disabled(job == nil)
-            Button(job.map { model.pinned.contains($0.label) } == true ? "Unpin from Menu Bar" : "Pin to Menu Bar") {
+            Button(job.map { model.pinned.contains($0.label) } == true ? String(localized: "Unpin from Menu Bar") : String(localized: "Pin to Menu Bar")) {
                 if let job { model.togglePin(job) }
             }
             .keyboardShortcut("p", modifiers: [.command, .shift])

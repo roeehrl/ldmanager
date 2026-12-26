@@ -1,0 +1,4989 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "": {
+      "shouldTranslate": false
+    },
+    "%@ %@": {
+      "shouldTranslate": false
+    },
+    "%@ already exists.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 已存在。"
+          }
+        }
+      }
+    },
+    "%@ is unloaded and its plist moved to the Trash. A backup is kept in Recent Changes.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 已卸载，plist 已移到废纸篓。备份保留在“最近更改”中。"
+          }
+        }
+      }
+    },
+    "%@ · %lld need attention": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%@ · %lld needs attention"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%@ · %lld need attention"
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%@ · %lld 项需要关注"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%@ · stays stopped until you click Start or log in again": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · 保持停止，直到点按“启动”或重新登录"
+          }
+        }
+      }
+    },
+    "%@ · stays stopped until you click Start or restart the Mac": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · 保持停止，直到点按“启动”或重新启动 Mac"
+          }
+        }
+      }
+    },
+    "%@ — open LD Manager": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ — 打开 LD Manager"
+          }
+        }
+      }
+    },
+    "%@: %@": {
+      "shouldTranslate": false
+    },
+    "%lld": {
+      "shouldTranslate": false
+    },
+    "%lld backups": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld backup"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld backups"
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld 个备份"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld changes · every other key is kept exactly as it is": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld change · every other key is kept exactly as it is"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld changes · every other key is kept exactly as it is"
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld 处更改 · 其余键值保持原样"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld jobs": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld job"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld jobs"
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld 个任务"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld jobs need attention": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld job needs attention"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld jobs need attention"
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld 个任务需要关注"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld problems": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld problem"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld problems"
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld 个问题"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld running · %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 个正在运行 · %@"
+          }
+        }
+      }
+    },
+    "(empty)": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "（空）"
+          }
+        }
+      }
+    },
+    "/path/to/program": {
+      "shouldTranslate": false
+    },
+    "1 minute": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 分钟"
+          }
+        }
+      }
+    },
+    "15 seconds": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "15 秒"
+          }
+        }
+      }
+    },
+    "2 seconds": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2 秒"
+          }
+        }
+      }
+    },
+    "30 9 * * 1": {
+      "shouldTranslate": false
+    },
+    "5 seconds": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "5 秒"
+          }
+        }
+      }
+    },
+    "Add Another Time": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再添加一个时间"
+          }
+        }
+      }
+    },
+    "Add Argument": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "添加参数"
+          }
+        }
+      }
+    },
+    "Add Path": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "添加路径"
+          }
+        }
+      }
+    },
+    "Add a path to watch.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "添加要监视的路径。"
+          }
+        }
+      }
+    },
+    "All Users’ Agents": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "所有用户的代理"
+          }
+        }
+      }
+    },
+    "All users (agent)": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "所有用户（代理）"
+          }
+        }
+      }
+    },
+    "Allow in the Background": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "允许在后台"
+          }
+        }
+      }
+    },
+    "Also check %@. macOS asks for your password.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "同时检查 %@。macOS 会要求输入密码。"
+          }
+        }
+      }
+    },
+    "Also list the %lld problems you dismissed": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Also list the %lld problem you dismissed"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Also list the %lld problems you dismissed"
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "同时列出已忽略的 %lld 个问题"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Also run at login": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "登录时也运行"
+          }
+        }
+      }
+    },
+    "Always — whenever it exits": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "始终 — 每次退出时"
+          }
+        }
+      }
+    },
+    "An administrator approves it once in System Settings. It only accepts LD Manager and its ldm tool, and you can remove it any time in Settings.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "管理员只需在系统设置中批准一次。它仅接受 LD Manager 及其 ldm 工具的请求，可随时在设置中移除。"
+          }
+        }
+      }
+    },
+    "Another ldm is at %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "另一个 ldm 位于 %@"
+          }
+        }
+      }
+    },
+    "App Background Activity": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App 后台活动"
+          }
+        }
+      }
+    },
+    "Apple": {
+      "shouldTranslate": false
+    },
+    "Apple Agents": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple 代理"
+          }
+        }
+      }
+    },
+    "Apple Daemons": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple 守护进程"
+          }
+        }
+      }
+    },
+    "Apple job on the read-only system volume. You can start or stop it, but not change it.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "位于只读系统宗卷上的 Apple 任务。可启动或停止，但无法更改。"
+          }
+        }
+      }
+    },
+    "Approved, but the helper didn’t start. Log out and back in, then try again.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已批准，但助手未启动。退出登录再重新登录，然后重试。"
+          }
+        }
+      }
+    },
+    "Approved. Checking the helper…": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已批准。正在检查助手…"
+          }
+        }
+      }
+    },
+    "Argument %lld": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "参数 %lld"
+          }
+        }
+      }
+    },
+    "Arguments": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "参数"
+          }
+        }
+      }
+    },
+    "Array": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "数组"
+          }
+        }
+      }
+    },
+    "At login": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "登录时"
+          }
+        }
+      }
+    },
+    "Backups": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "备份"
+          }
+        }
+      }
+    },
+    "Boolean": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "布尔值"
+          }
+        }
+      }
+    },
+    "Cancel": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "取消"
+          }
+        }
+      }
+    },
+    "Cancelled": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已取消"
+          }
+        }
+      }
+    },
+    "Cancelled partway · it’s now %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "中途取消 · 当前为 %@"
+          }
+        }
+      }
+    },
+    "Cancelled — nothing was changed": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已取消 — 未做任何更改"
+          }
+        }
+      }
+    },
+    "Can’t read %@.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法读取 %@。"
+          }
+        }
+      }
+    },
+    "Changing the system job “%@” needs administrator rights.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更改系统任务“%@”需要管理员权限。"
+          }
+        }
+      }
+    },
+    "Check Again": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再次检查"
+          }
+        }
+      }
+    },
+    "Check Login Items…": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "检查登录项…"
+          }
+        }
+      }
+    },
+    "Check Now": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "立即检查"
+          }
+        }
+      }
+    },
+    "Check for Updates…": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "检查更新…"
+          }
+        }
+      }
+    },
+    "Check for updates automatically": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自动检查更新"
+          }
+        }
+      }
+    },
+    "Checking %@ needs administrator rights.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "检查 %@ 需要管理员权限。"
+          }
+        }
+      }
+    },
+    "Checking Login Items…": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在检查登录项…"
+          }
+        }
+      }
+    },
+    "Checking…": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在检查…"
+          }
+        }
+      }
+    },
+    "Checks": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "检查项"
+          }
+        }
+      }
+    },
+    "Check…": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "检查…"
+          }
+        }
+      }
+    },
+    "Choose a program to run.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择要运行的程序。"
+          }
+        }
+      }
+    },
+    "Choose the program this job runs": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择此任务运行的程序"
+          }
+        }
+      }
+    },
+    "Choose…": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选取…"
+          }
+        }
+      }
+    },
+    "Click to see what’s new and install": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "点按查看更新内容并安装"
+          }
+        }
+      }
+    },
+    "Command-line tool": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "命令行工具"
+          }
+        }
+      }
+    },
+    "Continue": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "继续"
+          }
+        }
+      }
+    },
+    "Copy Label": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拷贝标签"
+          }
+        }
+      }
+    },
+    "Couldn’t complete that": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法完成该操作"
+          }
+        }
+      }
+    },
+    "Couldn’t dismiss it: %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法忽略：%@"
+          }
+        }
+      }
+    },
+    "Couldn’t force quit": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法强制退出"
+          }
+        }
+      }
+    },
+    "Couldn’t force quit it: %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法强制退出：%@"
+          }
+        }
+      }
+    },
+    "Couldn’t force quit “%@”.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法强制退出“%@”。"
+          }
+        }
+      }
+    },
+    "Couldn’t force quit: %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法强制退出：%@"
+          }
+        }
+      }
+    },
+    "Couldn’t load": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法加载"
+          }
+        }
+      }
+    },
+    "Couldn’t load it: %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法加载：%@"
+          }
+        }
+      }
+    },
+    "Couldn’t load “%@”.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法加载“%@”。"
+          }
+        }
+      }
+    },
+    "Couldn’t reload": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法重新加载"
+          }
+        }
+      }
+    },
+    "Couldn’t reload it: %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法重新加载：%@"
+          }
+        }
+      }
+    },
+    "Couldn’t reload “%@”.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法重新加载“%@”。"
+          }
+        }
+      }
+    },
+    "Couldn’t remove the helper: %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法移除助手：%@"
+          }
+        }
+      }
+    },
+    "Couldn’t restart": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法重新启动"
+          }
+        }
+      }
+    },
+    "Couldn’t restart it: %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法重新启动：%@"
+          }
+        }
+      }
+    },
+    "Couldn’t restart “%@”.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法重新启动“%@”。"
+          }
+        }
+      }
+    },
+    "Couldn’t restore it: %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法恢复：%@"
+          }
+        }
+      }
+    },
+    "Couldn’t send signal": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法发送信号"
+          }
+        }
+      }
+    },
+    "Couldn’t signal it: %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法发送信号：%@"
+          }
+        }
+      }
+    },
+    "Couldn’t signal “%@”.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法向“%@”发送信号。"
+          }
+        }
+      }
+    },
+    "Couldn’t start": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法启动"
+          }
+        }
+      }
+    },
+    "Couldn’t start it: %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法启动：%@"
+          }
+        }
+      }
+    },
+    "Couldn’t start “%@”.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法启动“%@”。"
+          }
+        }
+      }
+    },
+    "Couldn’t stop": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法停止"
+          }
+        }
+      }
+    },
+    "Couldn’t stop it: %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法停止：%@"
+          }
+        }
+      }
+    },
+    "Couldn’t stop “%@”.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法停止“%@”。"
+          }
+        }
+      }
+    },
+    "Couldn’t turn it off: %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法关闭：%@"
+          }
+        }
+      }
+    },
+    "Couldn’t turn it on: %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法开启：%@"
+          }
+        }
+      }
+    },
+    "Couldn’t turn off": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法关闭"
+          }
+        }
+      }
+    },
+    "Couldn’t turn off “%@”.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法关闭“%@”。"
+          }
+        }
+      }
+    },
+    "Couldn’t turn on": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法开启"
+          }
+        }
+      }
+    },
+    "Couldn’t turn on “%@”.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法开启“%@”。"
+          }
+        }
+      }
+    },
+    "Couldn’t unload": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法卸载"
+          }
+        }
+      }
+    },
+    "Couldn’t unload it: %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法卸载：%@"
+          }
+        }
+      }
+    },
+    "Couldn’t unload “%@”.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法卸载“%@”。"
+          }
+        }
+      }
+    },
+    "Count this problem again and show it in the menu bar": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重新统计此问题并在菜单栏中显示"
+          }
+        }
+      }
+    },
+    "Counts from when the job is loaded. Runs missed while the Mac sleeps happen once on wake.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从任务加载时开始计时。Mac 睡眠期间错过的运行会在唤醒后执行一次。"
+          }
+        }
+      }
+    },
+    "Create": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "创建"
+          }
+        }
+      }
+    },
+    "Data": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "数据"
+          }
+        }
+      }
+    },
+    "Date": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "日期"
+          }
+        }
+      }
+    },
+    "Day": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "星期"
+          }
+        }
+      }
+    },
+    "Day and month fields aren’t supported here yet — edit the XML.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此处尚不支持日期和月份字段，请编辑 XML。"
+          }
+        }
+      }
+    },
+    "Details": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "详细信息"
+          }
+        }
+      }
+    },
+    "Dictionary": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "字典"
+          }
+        }
+      }
+    },
+    "Disable": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "停用"
+          }
+        }
+      }
+    },
+    "Disable it so launchd doesn’t start it again, not even at boot.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "停用后，launchd 不会再启动它，开机时也不会。"
+          }
+        }
+      }
+    },
+    "Disable it so launchd doesn’t start it again, not even at login.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "停用后，launchd 不会再启动它，登录时也不会。"
+          }
+        }
+      }
+    },
+    "Disabled": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已停用"
+          }
+        }
+      }
+    },
+    "Dismiss": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "忽略"
+          }
+        }
+      }
+    },
+    "Dismissed": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已忽略"
+          }
+        }
+      }
+    },
+    "Dismissed %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已忽略 %@"
+          }
+        }
+      }
+    },
+    "Download and install updates automatically": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自动下载并安装更新"
+          }
+        }
+      }
+    },
+    "Edit %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "编辑 %@"
+          }
+        }
+      }
+    },
+    "Edit…": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "编辑…"
+          }
+        }
+      }
+    },
+    "Empty placeholder · defines no job": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "空占位符 · 未定义任务"
+          }
+        }
+      }
+    },
+    "Enable": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "启用"
+          }
+        }
+      }
+    },
+    "Enable & Start": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "启用并启动"
+          }
+        }
+      }
+    },
+    "Enable and start %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "启用并启动 %@"
+          }
+        }
+      }
+    },
+    "Enabled": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已启用"
+          }
+        }
+      }
+    },
+    "Error": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "错误"
+          }
+        }
+      }
+    },
+    "Every": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每"
+          }
+        }
+      }
+    },
+    "Every day": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每天"
+          }
+        }
+      }
+    },
+    "Every job passed the Doctor’s checks.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "所有任务都通过了诊断检查。"
+          }
+        }
+      }
+    },
+    "Every time LD Manager or ldm saves a job, the previous version is kept here.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LD Manager 或 ldm 每次保存任务时，上一版本都会保留在这里。"
+          }
+        }
+      }
+    },
+    "Everything looks fine": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一切正常"
+          }
+        }
+      }
+    },
+    "Every…": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每隔…"
+          }
+        }
+      }
+    },
+    "Evidence — launchctl print": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "依据 — launchctl print"
+          }
+        }
+      }
+    },
+    "Exists but isn’t executable": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "存在但不可执行"
+          }
+        }
+      }
+    },
+    "Exists, executable": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "存在且可执行"
+          }
+        }
+      }
+    },
+    "Exit %lld": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "退出码 %lld"
+          }
+        }
+      }
+    },
+    "Fail": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "失败"
+          }
+        }
+      }
+    },
+    "Files change": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "文件更改时"
+          }
+        }
+      }
+    },
+    "Fix it": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "修复"
+          }
+        }
+      }
+    },
+    "Follow": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "实时跟踪"
+          }
+        }
+      }
+    },
+    "Force Quit": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "强制退出"
+          }
+        }
+      }
+    },
+    "Force Quit cancelled — still waiting for PID %lld to quit": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "强制退出已取消 — 仍在等待 PID %lld 退出"
+          }
+        }
+      }
+    },
+    "Force quit (SIGKILL)": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "强制退出（SIGKILL）"
+          }
+        }
+      }
+    },
+    "Force quitting %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在强制退出 %@"
+          }
+        }
+      }
+    },
+    "Force quitting PID %lld…": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在强制退出 PID %lld…"
+          }
+        }
+      }
+    },
+    "Force quitting “%@” needs administrator rights.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "强制退出“%@”需要管理员权限。"
+          }
+        }
+      }
+    },
+    "Force quitting…": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在强制退出…"
+          }
+        }
+      }
+    },
+    "Form": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "表单"
+          }
+        }
+      }
+    },
+    "General": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "通用"
+          }
+        }
+      }
+    },
+    "Groups": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "分组"
+          }
+        }
+      }
+    },
+    "Helper approved": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "助手已批准"
+          }
+        }
+      }
+    },
+    "Helper approved · no password prompts": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "助手已批准 · 无需输入密码"
+          }
+        }
+      }
+    },
+    "Helper not responding": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "助手无响应"
+          }
+        }
+      }
+    },
+    "Helper waiting for your approval": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "助手正在等待你的批准"
+          }
+        }
+      }
+    },
+    "Hide the problems you dismissed": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "隐藏已忽略的问题"
+          }
+        }
+      }
+    },
+    "Inspector": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "检查器"
+          }
+        }
+      }
+    },
+    "Install Helper to Skip This…": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "安装助手以跳过此步骤…"
+          }
+        }
+      }
+    },
+    "Install Helper…": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "安装助手…"
+          }
+        }
+      }
+    },
+    "Install for": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "安装对象"
+          }
+        }
+      }
+    },
+    "Install ldm in /usr/local/bin": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将 ldm 安装到 /usr/local/bin"
+          }
+        }
+      }
+    },
+    "Install the helper once to stop password prompts for system daemons and Login Items checks.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "安装一次助手，管理系统守护进程和检查登录项时不再提示输入密码。"
+          }
+        }
+      }
+    },
+    "Install the privileged helper?": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "安装特权助手？"
+          }
+        }
+      }
+    },
+    "Installed at %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "安装于 %@"
+          }
+        }
+      }
+    },
+    "Installing ldm in /usr/local/bin needs administrator rights.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将 ldm 安装到 /usr/local/bin 需要管理员权限。"
+          }
+        }
+      }
+    },
+    "Installs when you quit · click to restart now": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "退出时安装 · 点按立即重新启动"
+          }
+        }
+      }
+    },
+    "Interval": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "间隔"
+          }
+        }
+      }
+    },
+    "Invalid": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无效"
+          }
+        }
+      }
+    },
+    "Its KeepAlive setting, its app, or another tool started it again. Turn off Keep this job active to keep it off.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "KeepAlive 设置、所属 App 或其他工具再次启动了此任务。关闭“保持此任务启用”即可保持关闭。"
+          }
+        }
+      }
+    },
+    "Job": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "任务"
+          }
+        }
+      }
+    },
+    "Job list": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "任务列表"
+          }
+        }
+      }
+    },
+    "Jobs": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "任务"
+          }
+        }
+      }
+    },
+    "Keep It Off": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保持关闭"
+          }
+        }
+      }
+    },
+    "Keep running": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保持运行"
+          }
+        }
+      }
+    },
+    "Keep this job active": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保持此任务启用"
+          }
+        }
+      }
+    },
+    "Key": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "键"
+          }
+        }
+      }
+    },
+    "Keys": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "键值"
+          }
+        }
+      }
+    },
+    "LD Manager": {
+      "shouldTranslate": false
+    },
+    "LD Manager %@ is available": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LD Manager %@ 现已可用"
+          }
+        }
+      }
+    },
+    "LD Manager %@ is ready": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LD Manager %@ 已就绪"
+          }
+        }
+      }
+    },
+    "LD Manager Helper": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LD Manager 助手"
+          }
+        }
+      }
+    },
+    "LD Manager lives in the menu bar. Its Dock icon appears only while a window is open.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LD Manager 常驻菜单栏，仅在打开窗口时显示程序坞图标。"
+          }
+        }
+      }
+    },
+    "LD Manager’s helper handles system daemons and Login Items checks without asking for your password.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LD Manager 的助手可处理系统守护进程和登录项检查，无需输入密码。"
+          }
+        }
+      }
+    },
+    "LD Manager’s helper makes these changes for you, so you aren’t asked for your password each time.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LD Manager 的助手会替你完成这些更改，无需每次都输入密码。"
+          }
+        }
+      }
+    },
+    "Label": {
+      "shouldTranslate": false
+    },
+    "Last checked": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上次检查"
+          }
+        }
+      }
+    },
+    "Last exit": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上次退出"
+          }
+        }
+      }
+    },
+    "Last result": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上次结果"
+          }
+        }
+      }
+    },
+    "Launches": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "启动次数"
+          }
+        }
+      }
+    },
+    "Launches since load": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "加载后启动次数"
+          }
+        }
+      }
+    },
+    "Links to the copy inside the app, so it updates with the app.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "链接到 App 内的副本，随 App 一起更新。"
+          }
+        }
+      }
+    },
+    "Links to the copy inside the app, so it updates with the app. Asks for your password.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "链接到 App 内的副本，随 App 一起更新。会要求输入密码。"
+          }
+        }
+      }
+    },
+    "Load": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "加载"
+          }
+        }
+      }
+    },
+    "Load after creating": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "创建后加载"
+          }
+        }
+      }
+    },
+    "Loaded": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已加载"
+          }
+        }
+      }
+    },
+    "Loaded · %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已加载 · %@"
+          }
+        }
+      }
+    },
+    "Loading %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在加载 %@"
+          }
+        }
+      }
+    },
+    "Loading Apple’s jobs…": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在加载 Apple 的任务…"
+          }
+        }
+      }
+    },
+    "Loading…": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在加载…"
+          }
+        }
+      }
+    },
+    "Loads, starts and stops system daemons": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "加载、启动和停止系统守护进程"
+          }
+        }
+      }
+    },
+    "Log": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "日志"
+          }
+        }
+      }
+    },
+    "Log file": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "日志文件"
+          }
+        }
+      }
+    },
+    "Log · %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "日志 · %@"
+          }
+        }
+      }
+    },
+    "Login Items & Extensions, as of %@.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "登录项与扩展，截至 %@。"
+          }
+        }
+      }
+    },
+    "Login Items & Extensions, as of %@. macOS hasn’t recorded this job yet; it usually appears after it first loads.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "登录项与扩展，截至 %@。macOS 尚未记录此任务，通常会在首次加载后出现。"
+          }
+        }
+      }
+    },
+    "Login Items last read %@. Checking again asks for your password.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上次读取登录项：%@。再次检查需要输入密码。"
+          }
+        }
+      }
+    },
+    "Managed by your organization.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "由你的组织管理。"
+          }
+        }
+      }
+    },
+    "Me (user agent)": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "我（用户代理）"
+          }
+        }
+      }
+    },
+    "Minute Hour Day Month Weekday — press Return to apply": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "分钟 小时 日 月 星期 — 按 Return 键应用"
+          }
+        }
+      }
+    },
+    "Mode": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "模式"
+          }
+        }
+      }
+    },
+    "Move %@ to the Trash?": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "要将 %@ 移到废纸篓吗？"
+          }
+        }
+      }
+    },
+    "Move to Trash…": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移到废纸篓…"
+          }
+        }
+      }
+    },
+    "My Agents": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "我的代理"
+          }
+        }
+      }
+    },
+    "Never": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从不"
+          }
+        }
+      }
+    },
+    "Never starts by itself. Start it from LD Manager, the menu bar, or `ldm start`.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不会自行启动。可从 LD Manager、菜单栏或 `ldm start` 启动。"
+          }
+        }
+      }
+    },
+    "New Job": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新建任务"
+          }
+        }
+      }
+    },
+    "New Job…": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新建任务…"
+          }
+        }
+      }
+    },
+    "New file": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新建文件"
+          }
+        }
+      }
+    },
+    "New job (⌘N)": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新建任务（⌘N）"
+          }
+        }
+      }
+    },
+    "Next: %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下次：%@"
+          }
+        }
+      }
+    },
+    "Next: %@. If the Mac is off then, the run is skipped.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下次：%@。如果届时 Mac 已关机，将跳过本次运行。"
+          }
+        }
+      }
+    },
+    "No": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "否"
+          }
+        }
+      }
+    },
+    "No Changes Yet": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "暂无更改"
+          }
+        }
+      }
+    },
+    "No Job Selected": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未选择任务"
+          }
+        }
+      }
+    },
+    "No Jobs": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无任务"
+          }
+        }
+      }
+    },
+    "No Problem Selected": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未选择问题"
+          }
+        }
+      }
+    },
+    "No Problems": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有问题"
+          }
+        }
+      }
+    },
+    "No changes": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无更改"
+          }
+        }
+      }
+    },
+    "No log file set. Output goes to the unified log; add a log file in Edit.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未设置日志文件。输出会写入统一日志；可在“编辑”中添加日志文件。"
+          }
+        }
+      }
+    },
+    "No usable Label": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有可用的 Label"
+          }
+        }
+      }
+    },
+    "None (uses plist)": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无（使用 plist）"
+          }
+        }
+      }
+    },
+    "Not Now": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "暂不"
+          }
+        }
+      }
+    },
+    "Not a valid property list yet.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "还不是有效的属性列表。"
+          }
+        }
+      }
+    },
+    "Not bundled in this build — use `swift build -c release`.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此构建未包含 — 使用 `swift build -c release`。"
+          }
+        }
+      }
+    },
+    "Not found": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未找到"
+          }
+        }
+      }
+    },
+    "Not installed": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未安装"
+          }
+        }
+      }
+    },
+    "Not listed": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未列出"
+          }
+        }
+      }
+    },
+    "Not loaded": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未加载"
+          }
+        }
+      }
+    },
+    "Not loaded · loads at boot": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未加载 · 开机时加载"
+          }
+        }
+      }
+    },
+    "Not loaded · loads at login": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未加载 · 登录时加载"
+          }
+        }
+      }
+    },
+    "Nothing Needs Attention": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无需处理"
+          }
+        }
+      }
+    },
+    "Nothing is installed here.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此处未安装任何内容。"
+          }
+        }
+      }
+    },
+    "Number": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "数字"
+          }
+        }
+      }
+    },
+    "OK": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "好"
+          }
+        }
+      }
+    },
+    "Off — launchd won’t start it, not even at boot.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已关闭 — launchd 不会启动它，开机时也不会。"
+          }
+        }
+      }
+    },
+    "Off — launchd won’t start it, not even at login.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已关闭 — launchd 不会启动它，登录时也不会。"
+          }
+        }
+      }
+    },
+    "Off — still loaded until you log out; launchd won’t start it again.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已关闭 — 退出登录前仍保持加载；launchd 不会再次启动。"
+          }
+        }
+      }
+    },
+    "Offer the helper when an action needs a password": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "操作需要密码时提示安装助手"
+          }
+        }
+      }
+    },
+    "On": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已开启"
+          }
+        }
+      }
+    },
+    "On a schedule": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按计划"
+          }
+        }
+      }
+    },
+    "On demand": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按需"
+          }
+        }
+      }
+    },
+    "On · loaded and running as PID %lld": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已开启 · 已加载，正在以 PID %lld 运行"
+          }
+        }
+      }
+    },
+    "On · loaded · launchd starts it: %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已开启 · 已加载 · launchd 会启动它：%@"
+          }
+        }
+      }
+    },
+    "On — LD Manager can’t read its plist, so when it runs is unknown.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已开启 — LD Manager 无法读取其 plist，因此无法确定何时运行。"
+          }
+        }
+      }
+    },
+    "On — launchd starts it again within %lld s (it allows one start every %lld s).": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已开启 — launchd 会在 %lld 秒内重新启动（每 %lld 秒允许启动一次）。"
+          }
+        }
+      }
+    },
+    "On — launchd starts it: %@.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已开启 — launchd 会启动它：%@。"
+          }
+        }
+      }
+    },
+    "On — launchd starts it: %@. Each run is brief, so it’s normally not running in between.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已开启 — launchd 会启动它：%@。每次运行都很短暂，间隔期间通常不会运行。"
+          }
+        }
+      }
+    },
+    "On — running now as PID %lld.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已开启 — 正在以 PID %lld 运行。"
+          }
+        }
+      }
+    },
+    "On — running now as PID %lld. launchd restarts it if it quits.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已开启 — 正在以 PID %lld 运行。退出后 launchd 会重新启动。"
+          }
+        }
+      }
+    },
+    "On — starting as PID %lld.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已开启 — 正在以 PID %lld 启动。"
+          }
+        }
+      }
+    },
+    "On — waiting for PID %lld to quit.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已开启 — 正在等待 PID %lld 退出。"
+          }
+        }
+      }
+    },
+    "On, but not loaded right now — it loads at your next boot. Click Start to load it now.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已开启，但当前未加载 — 下次开机时加载。点按“启动”立即加载。"
+          }
+        }
+      }
+    },
+    "On, but not loaded right now — it loads at your next login. Click Start to load it now.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已开启，但当前未加载 — 下次登录时加载。点按“启动”立即加载。"
+          }
+        }
+      }
+    },
+    "On, but stopped until you click Start or log in again.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已开启，但已停止；点按“启动”或重新登录后才会启动。"
+          }
+        }
+      }
+    },
+    "On, but stopped until you click Start or restart the Mac.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已开启，但已停止；点按“启动”或重新启动 Mac 后才会启动。"
+          }
+        }
+      }
+    },
+    "Once a day LD Manager asks GitHub whether a newer version exists. Updates must carry the project’s signature, and install when you quit or when LD Manager is idle in the menu bar. Nothing else is sent.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LD Manager 每天向 GitHub 查询一次是否有新版本。更新必须带有项目签名，并在退出或 LD Manager 在菜单栏空闲时安装。不会发送其他信息。"
+          }
+        }
+      }
+    },
+    "One switch in System Settings": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "系统设置中的一个开关"
+          }
+        }
+      }
+    },
+    "Only after a failure (non-zero exit)": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仅在失败后（非零退出）"
+          }
+        }
+      }
+    },
+    "Open LD Manager": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开 LD Manager"
+          }
+        }
+      }
+    },
+    "Open LD Manager from the Dock or the Applications folder. Problems and pinned jobs aren’t shown in the menu bar.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从程序坞或“应用程序”文件夹打开 LD Manager。问题和已固定的任务不会显示在菜单栏中。"
+          }
+        }
+      }
+    },
+    "Open Login Items Settings": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开登录项设置"
+          }
+        }
+      }
+    },
+    "Optional": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "可选"
+          }
+        }
+      }
+    },
+    "Output": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "输出"
+          }
+        }
+      }
+    },
+    "PID": {
+      "shouldTranslate": false
+    },
+    "PID %lld already quit": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PID %lld 已退出"
+          }
+        }
+      }
+    },
+    "Pass": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "通过"
+          }
+        }
+      }
+    },
+    "Path": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "路径"
+          }
+        }
+      }
+    },
+    "Pin to Menu Bar": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "固定到菜单栏"
+          }
+        }
+      }
+    },
+    "Pinned": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已固定"
+          }
+        }
+      }
+    },
+    "Plist file": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "plist 文件"
+          }
+        }
+      }
+    },
+    "Privileged helper": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "特权助手"
+          }
+        }
+      }
+    },
+    "Problem": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "问题"
+          }
+        }
+      }
+    },
+    "Problems": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "问题"
+          }
+        }
+      }
+    },
+    "Program": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "程序"
+          }
+        }
+      }
+    },
+    "Program exists and is executable": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "程序存在且可执行"
+          }
+        }
+      }
+    },
+    "Quit": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "退出"
+          }
+        }
+      }
+    },
+    "Ran:\n%@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已运行：\n%@"
+          }
+        }
+      }
+    },
+    "Reading launchd…": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在读取 launchd…"
+          }
+        }
+      }
+    },
+    "Reads %@ without a password": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无需密码即可读取 %@"
+          }
+        }
+      }
+    },
+    "Reads Login Items & Extensions.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "读取登录项与扩展。"
+          }
+        }
+      }
+    },
+    "Reads Login Items & Extensions. macOS asks for your password.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "读取登录项与扩展。macOS 会要求输入密码。"
+          }
+        }
+      }
+    },
+    "Recent Changes": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最近更改"
+          }
+        }
+      }
+    },
+    "Refresh": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "刷新"
+          }
+        }
+      }
+    },
+    "Refresh job state every": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "刷新任务状态间隔"
+          }
+        }
+      }
+    },
+    "Reinstall": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重新安装"
+          }
+        }
+      }
+    },
+    "Reload in launchd after saving": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存后在 launchd 中重新加载"
+          }
+        }
+      }
+    },
+    "Reloading %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在重新加载 %@"
+          }
+        }
+      }
+    },
+    "Reloading…": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在重新加载…"
+          }
+        }
+      }
+    },
+    "Reloading… waiting for the old copy (PID %lld) to quit": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在重新加载… 等待旧实例（PID %lld）退出"
+          }
+        }
+      }
+    },
+    "Remove Helper": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移除助手"
+          }
+        }
+      }
+    },
+    "Remove Helper…": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移除助手…"
+          }
+        }
+      }
+    },
+    "Remove argument %lld": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移除参数 %lld"
+          }
+        }
+      }
+    },
+    "Remove the privileged helper?": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移除特权助手？"
+          }
+        }
+      }
+    },
+    "Remove time": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移除时间"
+          }
+        }
+      }
+    },
+    "Removing “%@” from /Library needs administrator rights.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从 /Library 中移除“%@”需要管理员权限。"
+          }
+        }
+      }
+    },
+    "Reopen System Settings": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重新打开系统设置"
+          }
+        }
+      }
+    },
+    "Repair Helper": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "修复助手"
+          }
+        }
+      }
+    },
+    "Restart": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重新启动"
+          }
+        }
+      }
+    },
+    "Restart %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重新启动 %@"
+          }
+        }
+      }
+    },
+    "Restart (⇧⌘R)": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重新启动（⇧⌘R）"
+          }
+        }
+      }
+    },
+    "Restarting %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在重新启动 %@"
+          }
+        }
+      }
+    },
+    "Restarting soon": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "即将重新启动"
+          }
+        }
+      }
+    },
+    "Restarting…": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在重新启动…"
+          }
+        }
+      }
+    },
+    "Restarting… waiting for PID %lld to quit": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在重新启动… 等待 PID %lld 退出"
+          }
+        }
+      }
+    },
+    "Restore": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "恢复"
+          }
+        }
+      }
+    },
+    "Restore %@ to this version?": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将 %@ 恢复到此版本？"
+          }
+        }
+      }
+    },
+    "Restore…": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "恢复…"
+          }
+        }
+      }
+    },
+    "Restoring a job in /Library needs administrator rights.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "恢复 /Library 中的任务需要管理员权限。"
+          }
+        }
+      }
+    },
+    "Result": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "结果"
+          }
+        }
+      }
+    },
+    "Reveal in Finder": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在访达中显示"
+          }
+        }
+      }
+    },
+    "Right-click a job and choose Pin to Menu Bar.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "右键点按任务，然后选择“固定到菜单栏”。"
+          }
+        }
+      }
+    },
+    "Root-only · launchd reads it, LD Manager can’t": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仅限 root · launchd 可读取，LD Manager 无法读取"
+          }
+        }
+      }
+    },
+    "Run %@ now": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "立即运行 %@"
+          }
+        }
+      }
+    },
+    "Run Now": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "立即运行"
+          }
+        }
+      }
+    },
+    "Run the Doctor’s checks again": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再次运行诊断检查"
+          }
+        }
+      }
+    },
+    "Running · PID %lld": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "运行中 · PID %lld"
+          }
+        }
+      }
+    },
+    "Runs": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "运行"
+          }
+        }
+      }
+    },
+    "Runs missed while asleep happen once on wake.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "睡眠期间错过的运行会在唤醒后执行一次。"
+          }
+        }
+      }
+    },
+    "Runs once each time you log in (for daemons: at boot).": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每次登录时运行一次（守护进程在开机时运行）。"
+          }
+        }
+      }
+    },
+    "Runs once each time you log in.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每次登录时运行一次。"
+          }
+        }
+      }
+    },
+    "Runs when a listed file or folder changes. Changes inside subfolders aren’t noticed.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "列表中的文件或文件夹发生变化时运行。不会检测子文件夹内的变化。"
+          }
+        }
+      }
+    },
+    "Save": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存"
+          }
+        }
+      }
+    },
+    "Save & Reload": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存并重新加载"
+          }
+        }
+      }
+    },
+    "Saved": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已保存"
+          }
+        }
+      }
+    },
+    "Saves plists in /Library": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将 plist 保存到 /Library"
+          }
+        }
+      }
+    },
+    "Saving asks for your password.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存时需要输入密码。"
+          }
+        }
+      }
+    },
+    "Scroll to %@ and find LD Manager.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "滚动到 %@ 并找到 LD Manager。"
+          }
+        }
+      }
+    },
+    "Search label, program, status:failed, key:WatchPaths": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "搜索标签、程序、status:failed、key:WatchPaths"
+          }
+        }
+      }
+    },
+    "Select a job to see every layer of its state.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择任务以查看其各层状态。"
+          }
+        }
+      }
+    },
+    "Select a problem to see the Doctor’s checks and how to fix it.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择一个问题，查看诊断检查及修复方法。"
+          }
+        }
+      }
+    },
+    "Send SIGKILL: it quits at once, without cleaning up (⌥⌘.)": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "发送 SIGKILL：立即退出，不做清理（⌥⌘.）"
+          }
+        }
+      }
+    },
+    "Send Signal": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "发送信号"
+          }
+        }
+      }
+    },
+    "Sending %@…": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在发送 %@…"
+          }
+        }
+      }
+    },
+    "Sending signal to %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在向 %@ 发送信号"
+          }
+        }
+      }
+    },
+    "Sending…": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在发送…"
+          }
+        }
+      }
+    },
+    "Sends SIGTERM and waits for it to quit (⌘.)": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "发送 SIGTERM 并等待退出（⌘.）"
+          }
+        }
+      }
+    },
+    "Show": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "显示"
+          }
+        }
+      }
+    },
+    "Show All": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "显示全部"
+          }
+        }
+      }
+    },
+    "Show Backups in Finder": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在访达中显示备份"
+          }
+        }
+      }
+    },
+    "Show Dismissed": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "显示已忽略"
+          }
+        }
+      }
+    },
+    "Show Dismissed (%lld)": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "显示已忽略（%lld）"
+          }
+        }
+      }
+    },
+    "Show Less": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "显示更少"
+          }
+        }
+      }
+    },
+    "Show Me How…": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "查看操作方法…"
+          }
+        }
+      }
+    },
+    "Show in Dock": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在程序坞中显示"
+          }
+        }
+      }
+    },
+    "Show in menu bar": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在菜单栏中显示"
+          }
+        }
+      }
+    },
+    "Show or hide the inspector": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "显示或隐藏检查器"
+          }
+        }
+      }
+    },
+    "Skipped": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已跳过"
+          }
+        }
+      }
+    },
+    "Software Update": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "软件更新"
+          }
+        }
+      }
+    },
+    "Start": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "启动"
+          }
+        }
+      }
+    },
+    "Start %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "启动 %@"
+          }
+        }
+      }
+    },
+    "Start %@ now": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "立即启动 %@"
+          }
+        }
+      }
+    },
+    "Start (⌘R)": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "启动（⌘R）"
+          }
+        }
+      }
+    },
+    "Start Now": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "立即启动"
+          }
+        }
+      }
+    },
+    "Starting %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在启动 %@"
+          }
+        }
+      }
+    },
+    "Starting · PID %lld": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在启动 · PID %lld"
+          }
+        }
+      }
+    },
+    "Starting…": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在启动…"
+          }
+        }
+      }
+    },
+    "Status at every layer": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "各层状态"
+          }
+        }
+      }
+    },
+    "Still running after %lld s — PID %lld hasn’t quit.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 秒后仍在运行 — PID %lld 尚未退出。"
+          }
+        }
+      }
+    },
+    "Stop": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "停止"
+          }
+        }
+      }
+    },
+    "Stop %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "停止 %@"
+          }
+        }
+      }
+    },
+    "Stop (⌘.)": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "停止（⌘.）"
+          }
+        }
+      }
+    },
+    "Stop counting this problem. It comes back if the job develops a different problem.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不再计入此问题。任务出现新问题时会再次显示。"
+          }
+        }
+      }
+    },
+    "Stopped": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已停止"
+          }
+        }
+      }
+    },
+    "Stopped · back at next login": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已停止 · 下次登录时恢复"
+          }
+        }
+      }
+    },
+    "Stopped · back at next restart": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已停止 · 下次重新启动时恢复"
+          }
+        }
+      }
+    },
+    "Stopping": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在停止"
+          }
+        }
+      }
+    },
+    "Stopping %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在停止 %@"
+          }
+        }
+      }
+    },
+    "Stopping · PID %lld": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在停止 · PID %lld"
+          }
+        }
+      }
+    },
+    "Stopping…": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在停止…"
+          }
+        }
+      }
+    },
+    "Stopping… sent SIGTERM to PID %lld": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在停止… 已向 PID %lld 发送 SIGTERM"
+          }
+        }
+      }
+    },
+    "Stopping… unloading so launchd doesn’t restart it": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在停止… 正在卸载，以免 launchd 重新启动它"
+          }
+        }
+      }
+    },
+    "Stops it and unloads it until you click Start or log in again, so launchd doesn’t restart it. To keep it off for good, turn off Keep this job active. (⌘.)": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "停止并卸载此任务，直到点按“启动”或重新登录，以免 launchd 重新启动它。若要永久保持关闭，请关闭“保持此任务启用”。（⌘.）"
+          }
+        }
+      }
+    },
+    "String": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "字符串"
+          }
+        }
+      }
+    },
+    "System (daemon, runs as root)": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "系统（守护进程，以 root 身份运行）"
+          }
+        }
+      }
+    },
+    "System Daemons": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "系统守护进程"
+          }
+        }
+      }
+    },
+    "System Settings is open at General › Login Items.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "系统设置已打开到“通用 › 登录项”。"
+          }
+        }
+      }
+    },
+    "System changes ask for your password": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "系统更改需要输入密码"
+          }
+        }
+      }
+    },
+    "System changes ask for your password each time.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每次系统更改都会要求输入密码。"
+          }
+        }
+      }
+    },
+    "System changes will ask for your password again. You can install it again later, which needs approval in System Settings.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "系统更改会再次要求输入密码。之后可以重新安装，但需要在系统设置中批准。"
+          }
+        }
+      }
+    },
+    "The XML isn’t a valid property list dictionary.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "XML 不是有效的属性列表字典。"
+          }
+        }
+      }
+    },
+    "The command failed.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "命令执行失败。"
+          }
+        }
+      }
+    },
+    "The helper is switched off, so system changes ask for your password again.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "助手已关闭，系统更改会再次要求输入密码。"
+          }
+        }
+      }
+    },
+    "The helper needs LD Manager signed with a Developer ID or Apple Development certificate.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "助手需要 LD Manager 使用 Developer ID 或 Apple Development 证书签名。"
+          }
+        }
+      }
+    },
+    "The helper needs the app signed with a Developer ID or Apple Development certificate.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "助手需要 App 使用 Developer ID 或 Apple Development 证书签名。"
+          }
+        }
+      }
+    },
+    "The helper runs as root and only accepts LD Manager and its ldm tool. It manages system daemons, writes plists in /Library, and reads Login Items without asking for your password each time.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "助手以 root 身份运行，仅接受 LD Manager 及其 ldm 工具的请求。它管理系统守护进程、在 /Library 中写入 plist，并读取登录项，无需每次输入密码。"
+          }
+        }
+      }
+    },
+    "The job goes back to how it was before %@ and is reloaded if loaded. The current version is backed up first, so you can undo this.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "任务将恢复到 %@ 之前的状态，若当前已加载则会重新加载。当前版本会先备份，可随时撤销。"
+          }
+        }
+      }
+    },
+    "The label can contain letters, digits, - _ . and @.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "标签可包含字母、数字、- _ . 和 @。"
+          }
+        }
+      }
+    },
+    "This backup doesn’t record where it came from.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此备份未记录来源。"
+          }
+        }
+      }
+    },
+    "This build doesn’t include ldm.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此构建不包含 ldm。"
+          }
+        }
+      }
+    },
+    "This build doesn’t include the helper. Build with scripts/build-app.sh.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此构建不包含助手。请使用 scripts/build-app.sh 构建。"
+          }
+        }
+      }
+    },
+    "This file defines no job, so there’s nothing to run.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此文件未定义任务，因此没有可运行的内容。"
+          }
+        }
+      }
+    },
+    "This fix needs administrator rights.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此修复需要管理员权限。"
+          }
+        }
+      }
+    },
+    "Time": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "时间"
+          }
+        }
+      }
+    },
+    "Timed out": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已超时"
+          }
+        }
+      }
+    },
+    "Timed out waiting for launchd · state now: %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "等待 launchd 超时 · 当前状态：%@"
+          }
+        }
+      }
+    },
+    "Turn It Back On…": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重新开启…"
+          }
+        }
+      }
+    },
+    "Turn its switch on. macOS may ask for your password or Touch ID.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开开关。macOS 可能会要求输入密码或使用触控 ID。"
+          }
+        }
+      }
+    },
+    "Turn on LD Manager": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "开启 LD Manager"
+          }
+        }
+      }
+    },
+    "Turn on LD Manager under System Settings → General → Login Items → %@.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在系统设置 → 通用 → 登录项 → %@ 中开启 LD Manager。"
+          }
+        }
+      }
+    },
+    "Turn one off to keep LD Manager only in the menu bar or only in the Dock.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "关闭其中一项，让 LD Manager 仅显示在菜单栏或仅显示在程序坞。"
+          }
+        }
+      }
+    },
+    "Turning off %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在关闭 %@"
+          }
+        }
+      }
+    },
+    "Turning off…": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在关闭…"
+          }
+        }
+      }
+    },
+    "Turning off… unloading": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在关闭… 正在卸载"
+          }
+        }
+      }
+    },
+    "Turning off… waiting for PID %lld to quit": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在关闭… 等待 PID %lld 退出"
+          }
+        }
+      }
+    },
+    "Turning on %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在开启 %@"
+          }
+        }
+      }
+    },
+    "Turning on…": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在开启…"
+          }
+        }
+      }
+    },
+    "Type": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "类型"
+          }
+        }
+      }
+    },
+    "Unit": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "单位"
+          }
+        }
+      }
+    },
+    "Unload": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "卸载"
+          }
+        }
+      }
+    },
+    "Unload and Move to Trash": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "卸载并移到废纸篓"
+          }
+        }
+      }
+    },
+    "Unloading %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在卸载 %@"
+          }
+        }
+      }
+    },
+    "Unloading…": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在卸载…"
+          }
+        }
+      }
+    },
+    "Unpin from Menu Bar": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从菜单栏取消固定"
+          }
+        }
+      }
+    },
+    "Unsigned build · system changes ask for your password": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未签名构建 · 系统更改需要输入密码"
+          }
+        }
+      }
+    },
+    "Updates are turned off on this Mac by your administrator.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "管理员已关闭此 Mac 上的更新。"
+          }
+        }
+      }
+    },
+    "Use Password Instead": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "改用密码"
+          }
+        }
+      }
+    },
+    "Use a full path — launchd doesn’t search your shell’s PATH.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用完整路径 — launchd 不会搜索 shell 的 PATH。"
+          }
+        }
+      }
+    },
+    "Valid · %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "有效 · %@"
+          }
+        }
+      }
+    },
+    "Value": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "值"
+          }
+        }
+      }
+    },
+    "Version": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "版本"
+          }
+        }
+      }
+    },
+    "Wait for force quit to finish": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "等待强制退出完成"
+          }
+        }
+      }
+    },
+    "Wait for force quit to finish, then restore “%@”.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "等待强制退出完成后再恢复“%@”。"
+          }
+        }
+      }
+    },
+    "Wait for load to finish": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "等待加载完成"
+          }
+        }
+      }
+    },
+    "Wait for load to finish, then restore “%@”.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "等待加载完成后再恢复“%@”。"
+          }
+        }
+      }
+    },
+    "Wait for reload to finish": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "等待重新加载完成"
+          }
+        }
+      }
+    },
+    "Wait for reload to finish, then restore “%@”.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "等待重新加载完成后再恢复“%@”。"
+          }
+        }
+      }
+    },
+    "Wait for restart to finish": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "等待重新启动完成"
+          }
+        }
+      }
+    },
+    "Wait for restart to finish, then restore “%@”.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "等待重新启动完成后再恢复“%@”。"
+          }
+        }
+      }
+    },
+    "Wait for signal to finish": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "等待信号发送完成"
+          }
+        }
+      }
+    },
+    "Wait for signal to finish, then restore “%@”.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "等待信号发送完成后再恢复“%@”。"
+          }
+        }
+      }
+    },
+    "Wait for start to finish": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "等待启动完成"
+          }
+        }
+      }
+    },
+    "Wait for start to finish, then restore “%@”.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "等待启动完成后再恢复“%@”。"
+          }
+        }
+      }
+    },
+    "Wait for stop to finish": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "等待停止完成"
+          }
+        }
+      }
+    },
+    "Wait for stop to finish, then restore “%@”.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "等待停止完成后再恢复“%@”。"
+          }
+        }
+      }
+    },
+    "Wait for turn off to finish": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "等待关闭完成"
+          }
+        }
+      }
+    },
+    "Wait for turn off to finish, then restore “%@”.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "等待关闭完成后再恢复“%@”。"
+          }
+        }
+      }
+    },
+    "Wait for turn on to finish": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "等待开启完成"
+          }
+        }
+      }
+    },
+    "Wait for turn on to finish, then restore “%@”.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "等待开启完成后再恢复“%@”。"
+          }
+        }
+      }
+    },
+    "Wait for unload to finish": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "等待卸载完成"
+          }
+        }
+      }
+    },
+    "Wait for unload to finish, then restore “%@”.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "等待卸载完成后再恢复“%@”。"
+          }
+        }
+      }
+    },
+    "Waiting for administrator rights…": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在等待管理员权限…"
+          }
+        }
+      }
+    },
+    "Waiting for you to turn it on…": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在等待你开启…"
+          }
+        }
+      }
+    },
+    "Warning": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "警告"
+          }
+        }
+      }
+    },
+    "What it runs": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "运行内容"
+          }
+        }
+      }
+    },
+    "When it runs": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "何时运行"
+          }
+        }
+      }
+    },
+    "Without a log file, output goes to the unified log, which is hard to find.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有日志文件时，输出会写入统一日志，很难找到。"
+          }
+        }
+      }
+    },
+    "Working directory": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "工作目录"
+          }
+        }
+      }
+    },
+    "XML": {
+      "shouldTranslate": false
+    },
+    "Yes · %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "是 · %@"
+          }
+        }
+      }
+    },
+    "You dismissed every problem. Dismissed problems don’t count in the menu bar.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你已忽略所有问题。已忽略的问题不会计入菜单栏。"
+          }
+        }
+      }
+    },
+    "You dismissed the only problem. Dismissed problems don’t count in the menu bar.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你已忽略唯一的问题。已忽略的问题不会计入菜单栏。"
+          }
+        }
+      }
+    },
+    "You may also see a “Background Items Added” notification. That’s this helper.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "可能还会看到“已添加后台项目”通知。那就是此助手。"
+          }
+        }
+      }
+    },
+    "at": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "于"
+          }
+        }
+      }
+    },
+    "com.example.my-job": {
+      "shouldTranslate": false
+    },
+    "days": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "天"
+          }
+        }
+      }
+    },
+    "hours": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "小时"
+          }
+        }
+      }
+    },
+    "launchd can’t load this plist.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "launchd 无法加载此 plist。"
+          }
+        }
+      }
+    },
+    "launchd keeps this Apple job running; it can’t be stopped here. Restart is available.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "launchd 会保持此 Apple 任务运行，无法在此停止，但可以重新启动。"
+          }
+        }
+      }
+    },
+    "launchd override": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "launchd 覆盖设置"
+          }
+        }
+      }
+    },
+    "launchd reads it · LD Manager can’t check it": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "launchd 可读取 · LD Manager 无法检查"
+          }
+        }
+      }
+    },
+    "launchd recorded no new launch. It may be throttling restarts (at most every %lld s), or the job is disabled.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "launchd 未记录到新的启动。可能在限制重新启动频率（最多每 %lld 秒一次），或者该任务已停用。"
+          }
+        }
+      }
+    },
+    "launchd state": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "launchd 状态"
+          }
+        }
+      }
+    },
+    "launchd waits at least 10 seconds between restarts. The Doctor warns you if it starts looping.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "launchd 在两次重新启动之间至少等待 10 秒。如果出现循环重启，诊断会发出警告。"
+          }
+        }
+      }
+    },
+    "ldm": {
+      "shouldTranslate": false
+    },
+    "ldm failed.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ldm 执行失败。"
+          }
+        }
+      }
+    },
+    "macOS couldn’t find LD Manager’s helper in this copy of the app. Build it with scripts/build-app.sh, or move the app to Applications and try again.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS 无法在此应用副本中找到 LD Manager 的助手。请使用 scripts/build-app.sh 构建，或将此应用移到“应用程序”文件夹后重试。"
+          }
+        }
+      }
+    },
+    "macOS didn’t register the helper. Try again, or remove LD Manager from %@ and retry.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS 未注册助手。请重试，或从 %@ 中移除 LD Manager 后再试。"
+          }
+        }
+      }
+    },
+    "macOS lists the helper as approved, but it doesn’t answer, usually because LD Manager moved since it was installed. Repair registers it again from this copy.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS 将助手显示为已批准，但它没有响应，通常是因为安装后移动了 LD Manager。修复会从此副本重新注册助手。"
+          }
+        }
+      }
+    },
+    "minutes": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "分钟"
+          }
+        }
+      }
+    },
+    "not loaded": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未加载"
+          }
+        }
+      }
+    },
+    "or cron:": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "或 cron："
+          }
+        }
+      }
+    },
+    "read-only": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "只读"
+          }
+        }
+      }
+    },
+    "seconds": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "秒"
+          }
+        }
+      }
+    },
+    "~/Library/Logs/my-job.log": {
+      "shouldTranslate": false
+    },
+    "·": {
+      "shouldTranslate": false
+    },
+    "· a backup is kept in Recent Changes": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "· 备份保留在“最近更改”中"
+          }
+        }
+      }
+    },
+    "· last written %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "· 上次写入：%@"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

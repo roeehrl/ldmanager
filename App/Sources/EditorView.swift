@@ -8,12 +8,12 @@ enum TriggerKind: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .atLoad: "At login"
-        case .every: "Every…"
-        case .schedule: "On a schedule"
-        case .keepAlive: "Keep running"
-        case .files: "Files change"
-        case .onDemand: "On demand"
+        case .atLoad: String(localized: "At login")
+        case .every: String(localized: "Every…")
+        case .schedule: String(localized: "On a schedule")
+        case .keepAlive: String(localized: "Keep running")
+        case .files: String(localized: "Files change")
+        case .onDemand: String(localized: "On demand")
         }
     }
 
@@ -43,7 +43,14 @@ enum TriggerKind: String, CaseIterable, Identifiable {
 enum IntervalUnit: Int, CaseIterable, Identifiable {
     case seconds = 1, minutes = 60, hours = 3600, days = 86400
     var id: Int { rawValue }
-    var title: String { ["seconds", "minutes", "hours", "days"][IntervalUnit.allCases.firstIndex(of: self)!] }
+    var title: String {
+        switch self {
+        case .seconds: String(localized: "seconds")
+        case .minutes: String(localized: "minutes")
+        case .hours: String(localized: "hours")
+        case .days: String(localized: "days")
+        }
+    }
 }
 
 struct CalendarEntry: Identifiable, Equatable {
@@ -64,6 +71,14 @@ struct CalendarEntry: Identifiable, Equatable {
 enum EditorMode: String, CaseIterable, Identifiable {
     case form = "Form", keys = "Keys", xml = "XML"
     var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .form: String(localized: "Form")
+        case .keys: String(localized: "Keys")
+        case .xml: String(localized: "XML")
+        }
+    }
 }
 
 @MainActor
@@ -219,13 +234,13 @@ final class EditorDraft {
 
     var validationError: String? {
         if mode == .xml && xmlEdited {
-            if parseXML() == nil { return "The XML isn’t a valid property list dictionary." }
+            if parseXML() == nil { return String(localized: "The XML isn’t a valid property list dictionary.") }
             return nil
         }
-        if !JobBuilder.isValidLabel(label) { return "The label can contain letters, digits, - _ . and @." }
-        if program.trimmingCharacters(in: .whitespaces).isEmpty { return "Choose a program to run." }
-        if trigger == .files && watchPaths.allSatisfy({ $0.trimmingCharacters(in: .whitespaces).isEmpty }) { return "Add a path to watch." }
-        if isNew, FileManager.default.fileExists(atPath: targetURL.path) { return "\(targetURL.lastPathComponent) already exists." }
+        if !JobBuilder.isValidLabel(label) { return String(localized: "The label can contain letters, digits, - _ . and @.") }
+        if program.trimmingCharacters(in: .whitespaces).isEmpty { return String(localized: "Choose a program to run.") }
+        if trigger == .files && watchPaths.allSatisfy({ $0.trimmingCharacters(in: .whitespaces).isEmpty }) { return String(localized: "Add a path to watch.") }
+        if isNew, FileManager.default.fileExists(atPath: targetURL.path) { return String(localized: "\(targetURL.lastPathComponent) already exists.") }
         return nil
     }
 
@@ -236,10 +251,10 @@ final class EditorDraft {
     var programStatus: (ok: Bool, text: String)? {
         let p = JobBuilder.expandTilde(program.trimmingCharacters(in: .whitespaces))
         guard !p.isEmpty else { return nil }
-        if !p.hasPrefix("/") { return (false, "Use a full path — launchd doesn’t search your shell’s PATH.") }
-        if FileManager.default.isExecutableFile(atPath: p) { return (true, "Program exists and is executable") }
-        if FileManager.default.fileExists(atPath: p) { return (false, "Exists but isn’t executable") }
-        return (false, "Not found")
+        if !p.hasPrefix("/") { return (false, String(localized: "Use a full path — launchd doesn’t search your shell’s PATH.")) }
+        if FileManager.default.isExecutableFile(atPath: p) { return (true, String(localized: "Program exists and is executable")) }
+        if FileManager.default.fileExists(atPath: p) { return (false, String(localized: "Exists but isn’t executable")) }
+        return (false, String(localized: "Not found"))
     }
 }
 
@@ -282,12 +297,12 @@ struct EditorView: View {
         @Bindable var draft = draft
         return HStack(alignment: .center, spacing: 12) {
             VStack(alignment: .leading, spacing: 2) {
-                Text(draft.isNew ? "New Job" : "Edit \(draft.job!.title)").font(.headline)
+                Text(draft.isNew ? String(localized: "New Job") : String(localized: "Edit \(draft.job!.title)")).font(.headline)
                 Text(Doctor.abbreviate(draft.targetURL.path)).font(.caption.monospaced()).foregroundStyle(.secondary).lineLimit(1).truncationMode(.middle)
             }
             Spacer()
             Picker("Mode", selection: $draft.mode) {
-                ForEach(EditorMode.allCases) { Text($0.rawValue).tag($0) }
+                ForEach(EditorMode.allCases) { Text($0.title).tag($0) }
             }
             .pickerStyle(.segmented)
             .labelsHidden()
@@ -428,7 +443,8 @@ struct EditorView: View {
             }
             let next = JobDefinition(url: URL(fileURLWithPath: "/tmp/x.plist"), scope: draft.scope,
                                      raw: ["StartCalendarInterval": draft.calendar.map(\.dict)]).schedule.nextRuns(count: 3)
-            Text("Next: " + next.map { $0.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated).hour().minute()) }.joined(separator: " · ") + ". If the Mac is off then, the run is skipped.")
+            let nextText = next.map { $0.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated).hour().minute()) }.joined(separator: " · ")
+            Text("Next: \(nextText). If the Mac is off then, the run is skipped.")
                 .font(.caption).foregroundStyle(.secondary)
         case .keepAlive:
             Picker("Restart", selection: $draft.restartOnlyOnFailure) {
@@ -453,7 +469,9 @@ struct EditorView: View {
             Text("Runs when a listed file or folder changes. Changes inside subfolders aren’t noticed.")
                 .font(.caption).foregroundStyle(.secondary)
         case .atLoad:
-            Text("Runs once each time you log in" + (draft.scope.isDaemon ? " (for daemons: at boot)." : "."))
+            Text(draft.scope.isDaemon
+                 ? String(localized: "Runs once each time you log in (for daemons: at boot).")
+                 : String(localized: "Runs once each time you log in."))
                 .foregroundStyle(.secondary)
         case .onDemand:
             Text("Never starts by itself. Start it from LD Manager, the menu bar, or `ldm start`.")
@@ -498,12 +516,16 @@ struct EditorView: View {
         let changes = draft.changes
         return VStack(alignment: .leading, spacing: 10) {
             HStack {
-                Text(draft.isNew ? "New file" : changes.isEmpty ? "No changes" : "\(changes.count) change\(changes.count == 1 ? "" : "s") · every other key is kept exactly as it is")
+                Text(draft.isNew
+                     ? String(localized: "New file")
+                     : changes.isEmpty
+                     ? String(localized: "No changes")
+                     : String(localized: "\(changes.count) changes · every other key is kept exactly as it is"))
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(.secondary)
                 Spacer()
                 if changes.count > 3 || draft.isNew {
-                    Button(showFullDiff ? "Show Less" : "Show All") { showFullDiff.toggle() }
+                    Button(showFullDiff ? String(localized: "Show Less") : String(localized: "Show All")) { showFullDiff.toggle() }
                         .buttonStyle(.link)
                         .font(.caption)
                 }
@@ -553,7 +575,7 @@ struct EditorView: View {
                 Label(err, systemImage: "exclamationmark.triangle.fill").font(.caption).foregroundStyle(.orange)
             }
             HStack {
-                Toggle(draft.isNew ? "Load after creating" : "Reload in launchd after saving", isOn: $draft.loadAfterSave)
+                Toggle(draft.isNew ? String(localized: "Load after creating") : String(localized: "Reload in launchd after saving"), isOn: $draft.loadAfterSave)
                     .toggleStyle(.checkbox)
                     .font(.caption)
                 if !draft.isNew { Text("· a backup is kept in Recent Changes").font(.caption).foregroundStyle(.secondary) }
@@ -561,7 +583,7 @@ struct EditorView: View {
                 Button("Cancel", role: .cancel) { dismiss() }
                     .keyboardShortcut(.cancelAction)
                 let busy = draft.job.flatMap { model.operations[$0.id] }
-                Button(busy.map { "Wait for \($0.kind.verb) to finish" } ?? (draft.isNew ? "Create" : (draft.loadAfterSave ? "Save & Reload" : "Save"))) { save() }
+                Button(busy.map(\.kind.waitButtonTitle) ?? (draft.isNew ? String(localized: "Create") : (draft.loadAfterSave ? String(localized: "Save & Reload") : String(localized: "Save")))) { save() }
                     .buttonStyle(.borderedProminent)
                     .keyboardShortcut(.defaultAction)
                     .disabled(busy != nil || saving || draft.validationError != nil || (!draft.isNew && changes.isEmpty))
@@ -578,7 +600,7 @@ struct EditorView: View {
         panel.canChooseDirectories = false
         panel.allowsMultipleSelection = false
         panel.treatsFilePackagesAsDirectories = true
-        panel.message = "Choose the program this job runs"
+        panel.message = String(localized: "Choose the program this job runs")
         if panel.runModal() == .OK, let url = panel.url { draft.program = url.path }
     }
 
@@ -618,12 +640,12 @@ struct KeyRow: Identifiable {
     var id: String { key }
     var type: String {
         switch value {
-        case is String: "String"
-        case let n as NSNumber: CFGetTypeID(n) == CFBooleanGetTypeID() ? "Boolean" : "Number"
-        case is [Any]: "Array"
-        case is [String: Any]: "Dictionary"
-        case is Date: "Date"
-        case is Data: "Data"
+        case is String: String(localized: "String")
+        case let n as NSNumber: CFGetTypeID(n) == CFBooleanGetTypeID() ? String(localized: "Boolean") : String(localized: "Number")
+        case is [Any]: String(localized: "Array")
+        case is [String: Any]: String(localized: "Dictionary")
+        case is Date: String(localized: "Date")
+        case is Data: String(localized: "Data")
         default: "?"
         }
     }
@@ -641,7 +663,7 @@ struct CronField: View {
                 .font(.caption.monospaced())
                 .frame(width: 110)
                 .onSubmit(parse)
-                .help(error ?? "Minute Hour Day Month Weekday — press Return to apply")
+                .help(error ?? String(localized: "Minute Hour Day Month Weekday — press Return to apply"))
             if error != nil { Image(systemName: "xmark.circle.fill").foregroundStyle(.orange).help(error!) }
         }
     }
@@ -656,7 +678,7 @@ struct CronField: View {
                 e.time = Calendar.current.date(bySettingHour: d["Hour"] ?? 0, minute: d["Minute"] ?? 0, second: 0, of: Date()) ?? Date()
                 return e
             }
-            guard !entries.isEmpty, entries.count == dicts.count else { throw LDError.invalid("Day and month fields aren’t supported here yet — edit the XML.") }
+            guard !entries.isEmpty, entries.count == dicts.count else { throw LDError.invalid(String(localized: "Day and month fields aren’t supported here yet — edit the XML.")) }
             apply(entries)
             error = nil
         } catch {

@@ -48,16 +48,17 @@ struct CheckMark: View {
     var body: some View {
         Image(systemName: passed == true ? "checkmark.circle.fill" : passed == false ? "xmark.circle.fill" : "minus.circle")
             .foregroundStyle(passed == true ? .green : passed == false ? .orange : .secondary)
-            .accessibilityLabel(passed == true ? "Pass" : passed == false ? "Fail" : "Skipped")
+            .accessibilityLabel(passed == true ? String(localized: "Pass") : passed == false ? String(localized: "Fail") : String(localized: "Skipped"))
     }
 }
 
 struct SectionLabel: View {
-    let text: String
-    init(_ text: String) { self.text = text }
+    let text: Text
+    init(_ key: LocalizedStringKey) { self.text = Text(key) }
+    init(verbatim text: String) { self.text = Text(verbatim: text) }
 
     var body: some View {
-        Text(text)
+        text
             .font(.caption.weight(.semibold))
             .foregroundStyle(.secondary)
     }

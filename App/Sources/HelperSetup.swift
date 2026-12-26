@@ -6,7 +6,9 @@ import SwiftUI
 /// The section name in System Settings → General → Login Items, which changed across releases.
 enum LoginItemsWording {
     static var section: String {
-        ProcessInfo.processInfo.operatingSystemVersion.majorVersion >= 26 ? "App Background Activity" : "Allow in the Background"
+        ProcessInfo.processInfo.operatingSystemVersion.majorVersion >= 26
+            ? String(localized: "App Background Activity")
+            : String(localized: "Allow in the Background")
     }
 }
 
@@ -104,7 +106,7 @@ struct HelperGuideView: View {
         .frame(width: 300)
     }
 
-    func step(_ n: Int, _ text: String) -> some View {
+    func step(_ n: Int, _ text: LocalizedStringKey) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: 8) {
             Text("\(n)")
                 .font(.caption.weight(.bold))
@@ -150,7 +152,7 @@ final class HelperGuidePanel {
             let p = NSPanel(contentRect: NSRect(x: 0, y: 0, width: 300, height: 320),
                             styleMask: [.titled, .closable, .utilityWindow, .nonactivatingPanel],
                             backing: .buffered, defer: false)
-            p.title = "LD Manager Helper"
+            p.title = String(localized: "LD Manager Helper")
             p.isFloatingPanel = true
             p.level = .floating
             p.hidesOnDeactivate = false
@@ -206,11 +208,11 @@ struct HelperBanner: View {
             Image(systemName: model.helperRevoked ? "exclamationmark.shield" : "lock.shield")
                 .foregroundStyle(model.helperRevoked ? .orange : .secondary)
             Text(model.helperRevoked
-                 ? "The helper is switched off, so system changes ask for your password again."
-                 : "System changes ask for your password each time.")
+                 ? String(localized: "The helper is switched off, so system changes ask for your password again.")
+                 : String(localized: "System changes ask for your password each time."))
                 .font(.callout)
             Spacer()
-            Button(model.helperRevoked ? "Turn It Back On…" : "Install Helper…") { model.setUpHelper(then: nil) }
+            Button(model.helperRevoked ? String(localized: "Turn It Back On…") : String(localized: "Install Helper…")) { model.setUpHelper(then: nil) }
                 .controlSize(.small)
             Button { model.dismissHelperBanner() } label: { Image(systemName: "xmark") }
                 .buttonStyle(.borderless)

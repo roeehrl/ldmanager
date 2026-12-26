@@ -97,11 +97,11 @@ struct InspectorView: View {
                     .controlSize(.large)
                     .frame(maxWidth: .infinity)
                     .disabled(op != nil || stopping)
-                    .accessibilityLabel("\(primary.title) \(job.title)")
+                    .accessibilityLabel(primary.accessibilityLabel(for: job.title))
                 }
                 if layout.showsStop {
                     Button { model.perform(.stop, on: job) } label: {
-                        busyLabel(stopping ? "Stopping…" : "Stop", busy: stopping)
+                        busyLabel(stopping ? String(localized: "Stopping…") : String(localized: "Stop"), busy: stopping)
                     }
                     .buttonStyle(.bordered)
                     .controlSize(.large)
@@ -112,7 +112,7 @@ struct InspectorView: View {
                     .accessibilityHint(stopHelp)
                 }
                 if op?.canForceQuit == true {
-                    Button { model.forceQuit(job) } label: { busyLabel("Force Quit", busy: op?.forceQuitSent == true) }
+                    Button { model.forceQuit(job) } label: { busyLabel(String(localized: "Force Quit"), busy: op?.forceQuitSent == true) }
                         .buttonStyle(.bordered)
                         .tint(.red)
                         .controlSize(.large)
@@ -133,8 +133,8 @@ struct InspectorView: View {
 
     var stopHelp: String {
         job.restartsOnItsOwn
-            ? "Stops it and unloads it until you click Start or log in again, so launchd doesn’t restart it. To keep it off for good, turn off Keep this job active. (⌘.)"
-            : "Sends SIGTERM and waits for it to quit (⌘.)"
+            ? String(localized: "Stops it and unloads it until you click Start or log in again, so launchd doesn’t restart it. To keep it off for good, turn off Keep this job active. (⌘.)")
+            : String(localized: "Sends SIGTERM and waits for it to quit (⌘.)")
     }
 
     /// What is happening now, or how the last action ended.
@@ -151,30 +151,46 @@ struct InspectorView: View {
     }
 
     var activeExplanation: String {
-        let login = job.scope.isDaemon ? "boot" : "login"
         if model.isStoppedByRequest(job) {
-            return "On, but stopped until you click Start or " + (job.scope.isDaemon ? "restart the Mac." : "log in again.")
+            return job.scope.isDaemon
+                ? String(localized: "On, but stopped until you click Start or restart the Mac.")
+                : String(localized: "On, but stopped until you click Start or log in again.")
         }
         if job.isDisabled && job.isLoaded {
-            return "Off — still loaded until you log out; launchd won’t start it again."
+            return String(localized: "Off — still loaded until you log out; launchd won’t start it again.")
         }
         switch job.status {
-        case .disabled: return "Off — launchd won’t start it, not even at \(login)."
-        case .notLoaded: return "On, but not loaded right now — it loads at your next \(login). Click Start to load it now."
+        case .disabled:
+            return job.scope.isDaemon
+                ? String(localized: "Off — launchd won’t start it, not even at boot.")
+                : String(localized: "Off — launchd won’t start it, not even at login.")
+        case .notLoaded:
+            return job.scope.isDaemon
+                ? String(localized: "On, but not loaded right now — it loads at your next boot. Click Start to load it now.")
+                : String(localized: "On, but not loaded right now — it loads at your next login. Click Start to load it now.")
         case .running:
             let pid = job.pid ?? 0
-            if job.launchdState == .spawning { return "On — starting as PID \(pid)." }
-            return "On — running now as PID \(pid)." + (job.restartsOnItsOwn ? " launchd restarts it if it quits." : "")
-        case .stopping: return "On — waiting for PID \(job.pid ?? 0) to quit."
+            if job.launchdState == .spawning { return String(localized: "On — starting as PID \(pid).") }
+            return job.restartsOnItsOwn
+                ? String(localized: "On — running now as PID \(pid). launchd restarts it if it quits.")
+                : String(localized: "On — running now as PID \(pid).")
+        case .stopping:
+            return String(localized: "On — waiting for PID \(job.pid ?? 0) to quit.")
         case .restarting:
             let t = job.definition.throttleInterval
-            return "On — launchd starts it again within \(t) s (it allows one start every \(t) s)."
-        case .invalid: return "launchd can’t load this plist."
-        case .placeholder: return "This file defines no job, so there’s nothing to run."
+            return String(localized: "On — launchd starts it again within \(t) s (it allows one start every \(t) s).")
+        case .invalid:
+            return String(localized: "launchd can’t load this plist.")
+        case .placeholder:
+            return String(localized: "This file defines no job, so there’s nothing to run.")
         default:
-            if job.definition.contentsUnknown { return "On — LD Manager can’t read its plist, so when it runs is unknown." }
-            return "On — launchd starts it: \(job.definition.schedule.summaryInSentence)."
-                + (isShortLived ? " Each run is brief, so it’s normally not running in between." : "")
+            if job.definition.contentsUnknown {
+                return String(localized: "On — LD Manager can’t read its plist, so when it runs is unknown.")
+            }
+            let summary = job.definition.schedule.summaryInSentence
+            return isShortLived
+                ? String(localized: "On — launchd starts it: \(summary). Each run is brief, so it’s normally not running in between.")
+                : String(localized: "On — launchd starts it: \(summary).")
         }
     }
 
@@ -188,12 +204,15 @@ struct InspectorView: View {
         VStack(alignment: .leading, spacing: 8) {
             SectionLabel("Status at every layer")
             layerRow("Plist file", passed: plistState.passed, value: plistState.text)
-            layerRow("launchd override", passed: job.override.map { !$0 }, value: job.override.map { $0 ? "Disabled" : "Enabled" } ?? "None (uses plist)")
-            layerRow("Loaded", passed: job.isLoaded ? true : nil, value: job.isLoaded ? "Yes · \(job.target)" : "No")
-            layerRow("launchd state", passed: nil, value: job.detail?.state ?? (job.isLoaded ? "—" : "not loaded"))
+            layerRow("launchd override", passed: job.override.map { !$0 },
+                     value: job.override.map { $0 ? String(localized: "Disabled") : String(localized: "Enabled") } ?? String(localized: "None (uses plist)"))
+            layerRow("Loaded", passed: job.isLoaded ? true : nil,
+                     value: job.isLoaded ? String(localized: "Yes · \(job.target)") : String(localized: "No"))
+            layerRow("launchd state", passed: nil, value: job.detail?.state ?? (job.isLoaded ? "—" : String(localized: "not loaded")))
             backgroundRow
             let program = Doctor.diagnose(job).checks.first { $0.id == "program" }
-            layerRow("Program", passed: program?.passed, value: program?.passed == false ? (program?.note ?? "Problem") : (program?.passed == true ? "Exists, executable" : "—"))
+            layerRow("Program", passed: program?.passed,
+                     value: program?.passed == false ? (program?.note ?? String(localized: "Problem")) : (program?.passed == true ? String(localized: "Exists, executable") : "—"))
             if let e = job.lastExit {
                 layerRow("Last exit", passed: !ExitCode.isFailure(e), value: ExitCode.short(e))
                     .help(ExitCode.explain(e))
@@ -205,9 +224,11 @@ struct InspectorView: View {
     @ViewBuilder var backgroundRow: some View {
         if let snap = model.background {
             let bg = job.background
-            layerRow("App Background Activity", passed: bg.map(\.isOn), value: bg?.summary ?? "Not listed")
-                .help("Login Items & Extensions, as of \(snap.date.formatted(.relative(presentation: .named))). "
-                      + (bg == nil ? "macOS hasn’t recorded this job yet; it usually appears after it first loads." : ""))
+            let when = snap.date.formatted(.relative(presentation: .named))
+            layerRow(verbatim: LoginItemsWording.section, passed: bg.map(\.isOn), value: bg?.summary ?? String(localized: "Not listed"))
+                .help(bg == nil
+                      ? String(localized: "Login Items & Extensions, as of \(when). macOS hasn’t recorded this job yet; it usually appears after it first loads.")
+                      : String(localized: "Login Items & Extensions, as of \(when)."))
             if let bg, !bg.isOn {
                 Button("Open Login Items Settings") { model.openLoginItemsSettings() }
                     .controlSize(.small)
@@ -216,12 +237,14 @@ struct InspectorView: View {
         } else {
             HStack(alignment: .firstTextBaseline, spacing: 8) {
                 CheckMark(passed: nil).font(.callout)
-                Text("App Background Activity")
+                Text(LoginItemsWording.section)
                 Spacer(minLength: 12)
-                Button(model.isCheckingBackground ? "Checking…" : "Check…") { model.checkLoginItems() }
+                Button(model.isCheckingBackground ? String(localized: "Checking…") : String(localized: "Check…")) { model.checkLoginItems() }
                     .controlSize(.small)
                     .disabled(model.isCheckingBackground)
-                    .help(model.helperState == .enabled ? "Reads Login Items & Extensions." : "Reads Login Items & Extensions. macOS asks for your password.")
+                    .help(model.helperState == .enabled
+                          ? String(localized: "Reads Login Items & Extensions.")
+                          : String(localized: "Reads Login Items & Extensions. macOS asks for your password."))
             }
             .font(.callout)
         }
@@ -229,18 +252,28 @@ struct InspectorView: View {
 
     var plistState: (passed: Bool?, text: String) {
         let def = job.definition
-        if def.unreadable { return (nil, "Root-only · launchd reads it, LD Manager can’t") }
-        if def.lenientOnly { return (nil, "launchd reads it · LD Manager can’t check it") }
-        if def.isEmptyPlaceholder { return (nil, "Empty placeholder · defines no job") }
-        if def.parseError != nil { return (false, "Invalid") }
-        if def.declaredLabel == nil { return (false, "No usable Label") }
-        return (true, "Valid · \(Doctor.abbreviate(def.url.deletingLastPathComponent().path))")
+        if def.unreadable { return (nil, String(localized: "Root-only · launchd reads it, LD Manager can’t")) }
+        if def.lenientOnly { return (nil, String(localized: "launchd reads it · LD Manager can’t check it")) }
+        if def.isEmptyPlaceholder { return (nil, String(localized: "Empty placeholder · defines no job")) }
+        if def.parseError != nil { return (false, String(localized: "Invalid")) }
+        if def.declaredLabel == nil { return (false, String(localized: "No usable Label")) }
+        return (true, String(localized: "Valid · \(Doctor.abbreviate(def.url.deletingLastPathComponent().path))"))
     }
 
-    func layerRow(_ name: String, passed: Bool?, value: String) -> some View {
+    func layerRow(_ name: LocalizedStringKey, passed: Bool?, value: String) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: 8) {
             CheckMark(passed: passed).font(.callout)
             Text(name)
+            Spacer(minLength: 12)
+            Text(value).foregroundStyle(.secondary).lineLimit(1).truncationMode(.middle)
+        }
+        .font(.callout)
+    }
+
+    func layerRow(verbatim name: String, passed: Bool?, value: String) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: 8) {
+            CheckMark(passed: passed).font(.callout)
+            Text(verbatim: name)
             Spacer(minLength: 12)
             Text(value).foregroundStyle(.secondary).lineLimit(1).truncationMode(.middle)
         }
@@ -253,7 +286,8 @@ struct InspectorView: View {
             Text(job.definition.schedule.summary).font(.body.weight(.medium))
             let next = job.definition.schedule.nextRuns(count: 3)
             if !next.isEmpty {
-                Text("Next: " + next.map { $0.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated).hour().minute()) }.joined(separator: " · "))
+                let nextText = next.map { $0.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated).hour().minute()) }.joined(separator: " · ")
+                Text("Next: \(nextText)")
                     .font(.caption).foregroundStyle(.secondary)
             }
             if job.definition.startInterval != nil || !job.definition.calendarIntervals.isEmpty {
@@ -280,7 +314,11 @@ struct InspectorView: View {
         let paths = LogReader.logPaths(for: job)
         VStack(alignment: .leading, spacing: 6) {
             HStack {
-                SectionLabel(paths.first.map { "Log · \(($0 as NSString).lastPathComponent)" } ?? "Log")
+                if let first = paths.first {
+                    SectionLabel(verbatim: String(localized: "Log · \((first as NSString).lastPathComponent)"))
+                } else {
+                    SectionLabel("Log")
+                }
                 if let modified = logModified {
                     Text("· last written \(modified.formatted(.relative(presentation: .named)))")
                         .font(.caption)
@@ -297,7 +335,7 @@ struct InspectorView: View {
                     .font(.caption).foregroundStyle(.secondary)
             } else if let lines = logLines {
                 ScrollView(.horizontal) {
-                    Text(lines.isEmpty ? "(empty)" : lines.joined(separator: "\n"))
+                    Text(lines.isEmpty ? String(localized: "(empty)") : lines.joined(separator: "\n"))
                         .font(.system(size: 10.5, design: .monospaced))
                         .foregroundStyle(Color(white: 0.85))
                         .textSelection(.enabled)
@@ -380,7 +418,9 @@ struct OutcomeLine: View {
             case .keepItOff? where !job.isDisabled && !job.scope.isReadOnly && !model.isBusy(job):
                 Button("Keep It Off") { model.perform(.keepOff, on: job) }
                     .controlSize(.small)
-                    .help("Disable it so launchd doesn’t start it again, not even at \(job.scope.isDaemon ? "boot" : "login").")
+                    .help(job.scope.isDaemon
+                          ? String(localized: "Disable it so launchd doesn’t start it again, not even at boot.")
+                          : String(localized: "Disable it so launchd doesn’t start it again, not even at login."))
             default:
                 EmptyView()
             }
@@ -406,11 +446,11 @@ struct OutcomeLine: View {
     var help: String {
         switch outcome.report.result {
         case "restartedByLaunchd":
-            "Its KeepAlive setting, its app, or another tool started it again. Turn off Keep this job active to keep it off."
+            String(localized: "Its KeepAlive setting, its app, or another tool started it again. Turn off Keep this job active to keep it off.")
         case "didNotStart":
-            "launchd recorded no new launch. It may be throttling restarts (at most every \(job.definition.throttleInterval) s), or the job is disabled."
+            String(localized: "launchd recorded no new launch. It may be throttling restarts (at most every \(job.definition.throttleInterval) s), or the job is disabled.")
         default:
-            outcome.failure?.details ?? (outcome.commands.isEmpty ? "" : "Ran:\n" + outcome.commands.map(Shell.commandLine).joined(separator: "\n"))
+            outcome.failure?.details ?? (outcome.commands.isEmpty ? "" : String(localized: "Ran:\n\(outcome.commands.map(Shell.commandLine).joined(separator: "\n"))"))
         }
     }
 }
