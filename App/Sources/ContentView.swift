@@ -94,14 +94,14 @@ struct ContentView: View {
                 .help("Restart (⇧⌘R)")
                 .disabled(job.map { !model.canRestart($0) } ?? true)
         }
-        ToolbarSpacer(.fixed)
+        if #available(macOS 26, *) { ToolbarSpacer(.fixed) }
         }
         ToolbarItem {
             Button { model.editorTarget = .new } label: { Label("New Job", systemImage: "plus") }
                 .help("New job (⌘N)")
         }
         if tableMode || model.sidebar == .problems {
-            ToolbarSpacer(.fixed)
+            if #available(macOS 26, *) { ToolbarSpacer(.fixed) }
             ToolbarItem {
                 Button { model.showInspector.toggle() } label: { Label("Inspector", systemImage: "sidebar.trailing") }
                     .help("Show or hide the inspector")

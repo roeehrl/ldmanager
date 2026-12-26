@@ -5,7 +5,7 @@ translations are all welcome.
 
 ## 60-second setup
 
-You need macOS 26, Xcode 26 and XcodeGen (`brew install xcodegen`).
+You need Xcode 26 and XcodeGen (`brew install xcodegen`).
 
 ```bash
 git clone https://github.com/roeehrl/ldmanager && cd ldmanager

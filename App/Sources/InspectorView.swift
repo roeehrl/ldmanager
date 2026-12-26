@@ -170,12 +170,12 @@ struct InspectorView: View {
                 : String(localized: "On, but not loaded right now — it loads at your next login. Click Start to load it now.")
         case .running:
             let pid = job.pid ?? 0
-            if job.launchdState == .spawning { return String(localized: "On — starting as PID \(pid).") }
+            if job.launchdState == .spawning { return String(localized: "On — starting as PID \(String(pid)).") }
             return job.restartsOnItsOwn
-                ? String(localized: "On — running now as PID \(pid). launchd restarts it if it quits.")
-                : String(localized: "On — running now as PID \(pid).")
+                ? String(localized: "On — running now as PID \(String(pid)). launchd restarts it if it quits.")
+                : String(localized: "On — running now as PID \(String(pid)).")
         case .stopping:
-            return String(localized: "On — waiting for PID \(job.pid ?? 0) to quit.")
+            return String(localized: "On — waiting for PID \(String(job.pid ?? 0)) to quit.")
         case .restarting:
             let t = job.definition.throttleInterval
             return String(localized: "On — launchd starts it again within \(t) s (it allows one start every \(t) s).")

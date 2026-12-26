@@ -7,6 +7,10 @@
 > - The menu bar's "ready" row installs the staged update directly (Sparkle ignores `checkForUpdates`
 >   while an update waits for quit).
 > - `scripts/publish-appcast.sh` publishes the feed to the `gh-pages` branch after checking the release asset.
+> - 0.1.6 changed the signing team (MKNM96EU7J to J9WSQUD2PU). Tested on macOS 26.4 with the helper approved under
+>   0.1.5: macOS keeps the approval, but the first re-registration reuses the old launch requirement and the helper
+>   exits with 78. macOS stores the new requirement about ten seconds later, and registering again then works, so the
+>   app repairs the helper up to three times, 15 seconds apart.
 > - End-to-end tests serve a signed feed from `http://127.0.0.1` (exempt from App Transport Security)
 >   with `defaults write io.github.roeehrl.ldmanager LDMStagingFeedURL …`; `file://` feeds are refused.
 
@@ -235,7 +239,7 @@ Don't mirror these settings in `@AppStorage`; Sparkle persists them itself.
    - Then wait about 1 s, reconnect (launchd starts `Contents/MacOS/LDManagerHelper` from the new bundle on demand) and re-check the version.
    - Only if it still fails, run the existing `repairHelper()` (unregister, 2 s, register), at most once per launch.
    - Show "Helper build N (app M)" in Doctor.
-4. **Freeze the helper identity forever:** label `io.github.roeehrl.ldmanager.helper`, the plist file name, `BundleProgram`, `--identifier io.github.roeehrl.ldmanager.helper`, and team MKNM96EU7J. A changed designated requirement triggers an AMFI launch-constraint failure that unregister doesn't fix (https://developer.apple.com/forums/thread/795022). Add a check in `release.sh` that `codesign -d -r- "$APP/Contents/MacOS/LDManagerHelper"` matches a committed `scripts/helper-requirement.txt`.
+4. **Freeze the helper identity forever:** label `io.github.roeehrl.ldmanager.helper`, the plist file name, `BundleProgram`, `--identifier io.github.roeehrl.ldmanager.helper`, and team J9WSQUD2PU (0.1.5 and earlier were signed by MKNM96EU7J). A changed designated requirement triggers an AMFI launch-constraint failure that unregister doesn't fix (https://developer.apple.com/forums/thread/795022). Add a check in `release.sh` that `codesign -d -r- "$APP/Contents/MacOS/LDManagerHelper"` matches a committed `scripts/helper-requirement.txt`.
 5. **Optional:** in `willInstallUpdateOnQuit`, call `exitForUpdate` before running the immediate install block.
 
 ### 3.7 `ldm`

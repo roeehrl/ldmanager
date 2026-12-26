@@ -65,6 +65,14 @@ import Testing
     }
 }
 
+@Suite struct SettingsWording {
+    @Test func sectionNameFollowsTheMacOSVersion() {
+        #expect(BackgroundItem.settingsSection(macOS: 15) == "Allow in the Background")
+        #expect(BackgroundItem.settingsSection(macOS: 26) == "App Background Activity")
+        #expect(BackgroundItem.settingsSection(macOS: 27) == "App Background Activity")
+    }
+}
+
 @Suite struct Schedules {
     func def(_ raw: [String: Any], scope: JobScope = .user) -> JobDefinition {
         JobDefinition(url: URL(fileURLWithPath: "/tmp/com.example.job.plist"), scope: scope, raw: raw)

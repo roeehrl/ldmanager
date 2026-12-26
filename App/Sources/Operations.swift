@@ -213,14 +213,14 @@ extension AppModel {
         case .stop:
             begin(kind, job, phase: job.stopUnloads
                   ? String(localized: "Stopping… unloading so launchd doesn’t restart it")
-                  : job.pid.map { String(localized: "Stopping… sent SIGTERM to PID \($0)") } ?? String(localized: "Stopping…"),
+                  : job.pid.map { String(localized: "Stopping… sent SIGTERM to PID \(String($0))") } ?? String(localized: "Stopping…"),
                   ldm: ["stop", label]) { fresh, phase in
                 try Lifecycle.stop(fresh, onPhase: phase)
             }
         case .forceQuit:
             forceQuit(job)
         case .restart:
-            begin(kind, job, phase: job.pid.map { String(localized: "Restarting… waiting for PID \($0) to quit") } ?? String(localized: "Restarting…"),
+            begin(kind, job, phase: job.pid.map { String(localized: "Restarting… waiting for PID \(String($0)) to quit") } ?? String(localized: "Restarting…"),
                   ldm: ["restart", label]) { fresh, phase in
                 try Lifecycle.restart(fresh, onPhase: phase)
             }
@@ -229,12 +229,12 @@ extension AppModel {
                 try Launchctl.perform(.enable, on: fresh)
                 Thread.sleep(forTimeInterval: 0.5)
                 let after = Inventory.reload(fresh)
-                let summary = after.pid.map { String(localized: "On · loaded and running as PID \($0)") }
+                let summary = after.pid.map { String(localized: "On · loaded and running as PID \(String($0))") }
                     ?? String(localized: "On · loaded · launchd starts it: \(after.definition.schedule.summaryInSentence)")
                 return ActionReport(tone: .success, summary: summary, short: String(localized: "On"), result: "enabled")
             }
         case .turnOff, .keepOff:
-            begin(kind, job, phase: job.pid.map { String(localized: "Turning off… waiting for PID \($0) to quit") } ?? String(localized: "Turning off…"),
+            begin(kind, job, phase: job.pid.map { String(localized: "Turning off… waiting for PID \(String($0)) to quit") } ?? String(localized: "Turning off…"),
                   ldm: ["disable", label]) { fresh, phase in
                 try Lifecycle.takeDown(.disable, fresh) { phase($0.replacingOccurrences(of: "Unloading", with: String(localized: "Turning off… unloading"))) }
             }
@@ -271,7 +271,7 @@ extension AppModel {
         let before = job
         let sameLabel = JobDefinition.load(url: job.definition.url, scope: job.scope).declaredLabel == job.definition.declaredLabel
         begin(.reload, job,
-              phase: job.pid.map { String(localized: "Reloading… waiting for the old copy (PID \($0)) to quit") } ?? String(localized: "Reloading…"),
+              phase: job.pid.map { String(localized: "Reloading… waiting for the old copy (PID \(String($0))) to quit") } ?? String(localized: "Reloading…"),
               ldm: sameLabel ? ["reload", job.label] : nil, freshen: { _ in Inventory.refreshState(before) }) { old, phase in
             try Lifecycle.reload(old, new: Inventory.reload(old), verb: verb, onPhase: phase)
         }
@@ -280,7 +280,7 @@ extension AppModel {
     /// Force Quit: on its own, or to end a stop or restart that is taking too long.
     func forceQuit(_ job: Job) {
         guard let op = operations[job.id] else {
-            begin(.forceQuit, job, phase: job.pid.map { String(localized: "Force quitting PID \($0)…") } ?? String(localized: "Force quitting…"),
+            begin(.forceQuit, job, phase: job.pid.map { String(localized: "Force quitting PID \(String($0))…") } ?? String(localized: "Force quitting…"),
                   ldm: ["signal", job.label, "SIGKILL"]) { fresh, phase in
                 try Lifecycle.forceQuit(fresh, onPhase: phase)
             }
@@ -289,14 +289,14 @@ extension AppModel {
         guard op.canForceQuit, !op.forceQuitSent, let target = op.pidBefore else { return }
         let id = job.id, token = op.id
         operations[id]?.forceQuitSent = true
-        operations[id]?.phase = String(localized: "Force quitting PID \(target)…")
+        operations[id]?.phase = String(localized: "Force quitting PID \(String(target))…")
         let restore = { [weak self] (message: String) in
             guard let self, self.operations[id]?.id == token else { return }
             self.operations[id]?.forceQuitSent = false
             self.operations[id]?.phase = message
         }
         withPrivilege(job.scope.launchctlNeedsAdmin, reason: String(localized: "Force quitting “\(job.title)” needs administrator rights."),
-                      onCancel: { restore(String(localized: "Force Quit cancelled — still waiting for PID \(target) to quit")) }) {
+                      onCancel: { restore(String(localized: "Force Quit cancelled — still waiting for PID \(String(target)) to quit")) }) {
             Task { [weak self] in
                 // Only the copy the user is waiting on: a restart may already have started a new one.
                 let outcome: Result<Bool, Error> = await Task.detached {
@@ -306,8 +306,8 @@ extension AppModel {
                 }.value
                 switch outcome {
                 case .success(true): self?.forceQuitAt[id] = Date()
-                case .success(false): restore(String(localized: "PID \(target) already quit"))
-                case .failure(LDError.authorizationCancelled): restore(String(localized: "Force Quit cancelled — still waiting for PID \(target) to quit"))
+                case .success(false): restore(String(localized: "PID \(String(target)) already quit"))
+                case .failure(LDError.authorizationCancelled): restore(String(localized: "Force Quit cancelled — still waiting for PID \(String(target)) to quit"))
                 case .failure(LDError.launchctl(let f)): restore(String(localized: "Couldn’t force quit: \(f.explanation)"))
                 case .failure(let e): restore(String(localized: "Couldn’t force quit: \(e.localizedDescription)"))
                 }
@@ -405,10 +405,10 @@ extension AppModel {
         case .running:
             let pid = job.pid ?? 0
             return job.launchdState == .spawning
-                ? String(localized: "Starting · PID \(pid)")
-                : String(localized: "Running · PID \(pid)")
+                ? String(localized: "Starting · PID \(String(pid))")
+                : String(localized: "Running · PID \(String(pid))")
         case .stopping:
-            return job.pid.map { String(localized: "Stopping · PID \($0)") } ?? String(localized: "Stopping")
+            return job.pid.map { String(localized: "Stopping · PID \(String($0))") } ?? String(localized: "Stopping")
         case .restarting:
             return String(localized: "Restarting soon")
         case .notLoaded:
@@ -475,7 +475,7 @@ extension AppModel {
                     if self.operations[id]?.canForceQuit != stillThere { self.operations[id]?.canForceQuit = stillThere }
                     if stillThere, kind == .stop, !job.restartsOnItsOwn, self.operations[id]?.forceQuitSent == false {
                         let seconds = Int(Date().timeIntervalSince(current.started))
-                        self.operations[id]?.phase = String(localized: "Still running after \(seconds) s — PID \(target) hasn’t quit.")
+                        self.operations[id]?.phase = String(localized: "Still running after \(seconds) s — PID \(String(target)) hasn’t quit.")
                     }
                     try? await Task.sleep(for: .seconds(1))
                 }

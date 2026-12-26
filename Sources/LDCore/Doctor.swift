@@ -50,7 +50,7 @@ public enum Fix: Hashable, Codable, Sendable {
         case .removeQuarantine(let p): "Clear macOS’s download flag from \((p as NSString).lastPathComponent) so launchd accepts it."
         case .createDirectory(let p): "Create \((p as NSString).abbreviatingWithTildeInPath) so launchd can write the log."
         case .fixPermissions: "Set the owner and mode launchd requires."
-        case .openLoginItems: "Turn it back on under App Background Activity. Only you can change this switch."
+        case .openLoginItems: "Turn it back on under \(BackgroundItem.settingsSection). Only you can change this switch."
         }
     }
 }
@@ -680,13 +680,13 @@ public enum Doctor {
 
         if let bg = job.background {
             if bg.isOn {
-                check("background", "Allowed in App Background Activity", true)
+                check("background", "Allowed in \(BackgroundItem.settingsSection)", true)
             } else {
-                check("background", "Allowed in App Background Activity", false, bg.summary)
+                check("background", "Allowed in \(BackgroundItem.settingsSection)", false, bg.summary)
                 find("background", .error,
                      bg.isAllowed ? "It’s switched off in Login Items" : "A policy blocks it from running in the background",
                      bg.isAllowed
-                        ? "launchd has it enabled, but System Settings → General → Login Items → App Background Activity has it switched off, so macOS won’t let it run."
+                        ? "launchd has it enabled, but System Settings → General → Login Items → \(BackgroundItem.settingsSection) has it switched off, so macOS won’t let it run."
                         : "A management profile or system policy disallows it in Background Items, so macOS won’t let it run.",
                      bg.isAllowed ? [.openLoginItems] : [])
             }

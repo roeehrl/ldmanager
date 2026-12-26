@@ -15,12 +15,12 @@ struct SauberRow: View {
         VStack(alignment: .leading, spacing: 0) {
             if let app {
                 if let sauber {
-                    Button(app.isInstalled ? "Show This App in Sauber" : "Find Leftovers in Sauber", systemImage: "arrow.up.forward.app") {
+                    Button(app.isInstalled ? String(localized: "Show This App in Sauber") : String(localized: "Find Leftovers in Sauber"), systemImage: "arrow.up.forward.app") {
                         open(app, with: sauber)
                     }
                     .controlSize(.small)
-                    .help(app.isInstalled ? "Opens the app this job belongs to in Sauber."
-                          : "This job’s app is gone. Sauber shows what it left behind; nothing is removed until you say so there.")
+                    .help(app.isInstalled ? String(localized: "Opens the app this job belongs to in Sauber.")
+                          : String(localized: "This job’s app is gone. Sauber shows what it left behind; nothing is removed until you say so there."))
                 } else if !app.isInstalled, !dismissed, let page = URL(string: SauberLink.downloadPage) {
                     HStack(alignment: .firstTextBaseline, spacing: 6) {
                         Text("The app is gone. Sauber, a free app, finds what it left behind.")

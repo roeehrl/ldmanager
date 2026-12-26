@@ -14,7 +14,7 @@
 <p align="center">
   <a href="https://github.com/roeehrl/ldmanager/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/roeehrl/ldmanager/actions/workflows/ci.yml/badge.svg"></a>
   <a href="LICENSE"><img alt="MIT 许可证" src="https://img.shields.io/badge/licence-MIT-blue"></a>
-  <img alt="macOS 26+" src="https://img.shields.io/badge/macOS-26%2B-black?logo=apple">
+  <img alt="macOS 15+" src="https://img.shields.io/badge/macOS-15%2B-black?logo=apple">
   <img alt="Swift 6.2" src="https://img.shields.io/badge/Swift-6.2-F05138?logo=swift&logoColor=white">
   <img alt="SwiftUI" src="https://img.shields.io/badge/UI-SwiftUI-0A84FF">
 </p>
@@ -65,13 +65,13 @@ LD Manager 会读取 launchd 的每一层信息——磁盘上的 plist、是否
   </tr>
 </table>
 
-需要 macOS 26 或更高版本。
+需要 macOS 15 或更高版本。
 
 <a id="install"></a>
 
 ## 安装
 
-**[下载 LD Manager for Mac](https://github.com/roeehrl/ldmanager/releases/latest/download/LD-Manager.dmg)**（需要 macOS 26 或更高版本）。应用已经过 Apple 签名和公证：打开磁盘映像，将 LD Manager 拖到“应用程序”文件夹即可。`ldm` 命令就在应用内部，可以在 **Settings → Command-line tool** 中安装，也可以单独下载 [`ldm-macos.zip`](https://github.com/roeehrl/ldmanager/releases/latest/download/ldm-macos.zip)。每个版本都附有 SHA-256 校验和。
+**[下载 LD Manager for Mac](https://github.com/roeehrl/ldmanager/releases/latest/download/LD-Manager.dmg)**（需要 macOS 15 或更高版本）。应用已经过 Apple 签名和公证：打开磁盘映像，将 LD Manager 拖到“应用程序”文件夹即可。`ldm` 命令就在应用内部，可以在 **Settings → Command-line tool** 中安装，也可以单独下载 [`ldm-macos.zip`](https://github.com/roeehrl/ldmanager/releases/latest/download/ldm-macos.zip)。每个版本都附有 SHA-256 校验和。
 
 <a id="from-source"></a>
 
@@ -168,8 +168,8 @@ ldm helper
 **它会往外发送任何数据吗？**
 只用于自动更新。应用大约每天一次从本项目的 GitHub Pages 下载一个带签名的小文件（`appcast.xml`）；如果有新版本，就从 GitHub Releases 下载，并在你退出应用或它在菜单栏空闲时安装。这些请求只包含任何下载都会带的信息（你的 IP 地址，以及包含应用名称和版本的 User-Agent），没有标识符、系统信息或统计分析。每个更新都必须带有本项目的签名和 Developer ID 代码签名，旧版本会被拒绝。可以在“设置”›“软件更新”中关闭；整个组织可以用配置描述文件，为 `io.github.roeehrl.ldmanager` 把 `SUEnableAutomaticChecks` 设为 false（要同时禁止手动检查，再把 `UpdatesDisabled` 设为 true）。`ldm` 命令从不联网。除此之外，它通过 `launchctl` 读取 launchd 的状态，并读取你磁盘上的 plist 文件。
 
-**为什么需要 macOS 26？**
-它使用了最新的 SwiftUI，以及新版 macOS 中登录项（Background Task Management）的行为。是否支持更早的版本可以讨论——请参阅“参与贡献”。
+**支持哪些 macOS 版本？**
+macOS 15 Sequoia 及更高版本。应用使用各版本自带的 SwiftUI 控件，因此在 macOS 26 之前外观略有不同。macOS 14 缺少应用所需的一项窗口设置。
 
 **为什么不上架 Mac App Store？**
 沙盒应用无法调用 `launchctl`，也无法读取其他应用的 launchd 任务。

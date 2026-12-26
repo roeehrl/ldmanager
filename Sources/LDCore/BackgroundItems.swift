@@ -4,6 +4,13 @@ import Foundation
 /// System Settings → General → Login Items → App Background Activity.
 /// It is a second on/off layer, separate from launchd's own enable/disable override.
 public struct BackgroundItem: Equatable, Sendable {
+    /// What System Settings calls this section on the Mac it runs on. macOS 26 renamed it.
+    public static let settingsSection = settingsSection(
+        macOS: ProcessInfo.processInfo.operatingSystemVersion.majorVersion)
+    static func settingsSection(macOS major: Int) -> String {
+        major >= 26 ? "App Background Activity" : "Allow in the Background"
+    }
+
     public var name: String?
     public var developer: String?
     public var typeName: String = ""

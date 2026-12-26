@@ -1350,6 +1350,26 @@
         }
       }
     },
+    "Don’t Show Again": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不再显示"
+          }
+        }
+      }
+    },
+    "Don’t show this again": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不再显示此提示"
+          }
+        }
+      }
+    },
     "Download and install updates automatically": {
       "localizations": {
         "zh-Hans": {
@@ -1560,6 +1580,16 @@
         }
       }
     },
+    "Find Leftovers in Sauber": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 Sauber 中查找残留文件"
+          }
+        }
+      }
+    },
     "Fix it": {
       "localizations": {
         "zh-Hans": {
@@ -1590,12 +1620,12 @@
         }
       }
     },
-    "Force Quit cancelled — still waiting for PID %lld to quit": {
+    "Force Quit cancelled — still waiting for PID %@ to quit": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "强制退出已取消 — 仍在等待 PID %lld 退出"
+            "value": "强制退出已取消 — 仍在等待 PID %@ 退出"
           }
         }
       }
@@ -1620,12 +1650,12 @@
         }
       }
     },
-    "Force quitting PID %lld…": {
+    "Force quitting PID %@…": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "正在强制退出 PID %lld…"
+            "value": "正在强制退出 PID %@…"
           }
         }
       }
@@ -1666,6 +1696,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "通用"
+          }
+        }
+      }
+    },
+    "Get Sauber": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "获取 Sauber"
           }
         }
       }
@@ -1866,6 +1906,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "任务"
+          }
+        }
+      }
+    },
+    "Job Not Found": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未找到任务"
           }
         }
       }
@@ -2436,6 +2486,16 @@
         }
       }
     },
+    "No launchd job named “%@” is installed here. It may have been removed.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此 Mac 上没有名为“%@”的 launchd 任务。它可能已被移除。"
+          }
+        }
+      }
+    },
     "No log file set. Output goes to the unified log; add a log file in Edit.": {
       "localizations": {
         "zh-Hans": {
@@ -2666,12 +2726,12 @@
         }
       }
     },
-    "On · loaded and running as PID %lld": {
+    "On · loaded and running as PID %@": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "已开启 · 已加载，正在以 PID %lld 运行"
+            "value": "已开启 · 已加载，正在以 PID %@ 运行"
           }
         }
       }
@@ -2726,42 +2786,42 @@
         }
       }
     },
-    "On — running now as PID %lld.": {
+    "On — running now as PID %@.": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "已开启 — 正在以 PID %lld 运行。"
+            "value": "已开启 — 正在以 PID %@ 运行。"
           }
         }
       }
     },
-    "On — running now as PID %lld. launchd restarts it if it quits.": {
+    "On — running now as PID %@. launchd restarts it if it quits.": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "已开启 — 正在以 PID %lld 运行。退出后 launchd 会重新启动。"
+            "value": "已开启 — 正在以 PID %@ 运行。退出后 launchd 会重新启动。"
           }
         }
       }
     },
-    "On — starting as PID %lld.": {
+    "On — starting as PID %@.": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "已开启 — 正在以 PID %lld 启动。"
+            "value": "已开启 — 正在以 PID %@ 启动。"
           }
         }
       }
     },
-    "On — waiting for PID %lld to quit.": {
+    "On — waiting for PID %@ to quit.": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "已开启 — 正在等待 PID %lld 退出。"
+            "value": "已开启 — 正在等待 PID %@ 退出。"
           }
         }
       }
@@ -2866,6 +2926,16 @@
         }
       }
     },
+    "Opens the app this job belongs to in Sauber.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 Sauber 中打开此任务所属的应用。"
+          }
+        }
+      }
+    },
     "Optional": {
       "localizations": {
         "zh-Hans": {
@@ -2889,12 +2959,12 @@
     "PID": {
       "shouldTranslate": false
     },
-    "PID %lld already quit": {
+    "PID %@ already quit": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "PID %lld 已退出"
+            "value": "PID %@ 已退出"
           }
         }
       }
@@ -3129,12 +3199,12 @@
         }
       }
     },
-    "Reloading… waiting for the old copy (PID %lld) to quit": {
+    "Reloading… waiting for the old copy (PID %@) to quit": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "正在重新加载… 等待旧实例（PID %lld）退出"
+            "value": "正在重新加载… 等待旧实例（PID %@）退出"
           }
         }
       }
@@ -3279,12 +3349,12 @@
         }
       }
     },
-    "Restarting… waiting for PID %lld to quit": {
+    "Restarting… waiting for PID %@ to quit": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "正在重新启动… 等待 PID %lld 退出"
+            "value": "正在重新启动… 等待 PID %@ 退出"
           }
         }
       }
@@ -3399,12 +3469,12 @@
         }
       }
     },
-    "Running · PID %lld": {
+    "Running · PID %@": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "运行中 · PID %lld"
+            "value": "运行中 · PID %@"
           }
         }
       }
@@ -3679,6 +3749,16 @@
         }
       }
     },
+    "Show This App in Sauber": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 Sauber 中显示此应用"
+          }
+        }
+      }
+    },
     "Show in Dock": {
       "localizations": {
         "zh-Hans": {
@@ -3789,12 +3869,12 @@
         }
       }
     },
-    "Starting · PID %lld": {
+    "Starting · PID %@": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "正在启动 · PID %lld"
+            "value": "正在启动 · PID %@"
           }
         }
       }
@@ -3819,12 +3899,12 @@
         }
       }
     },
-    "Still running after %lld s — PID %lld hasn’t quit.": {
+    "Still running after %lld s — PID %@ hasn’t quit.": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld 秒后仍在运行 — PID %lld 尚未退出。"
+            "value": "%lld 秒后仍在运行 — PID %@ 尚未退出。"
           }
         }
       }
@@ -3919,12 +3999,12 @@
         }
       }
     },
-    "Stopping · PID %lld": {
+    "Stopping · PID %@": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "正在停止 · PID %lld"
+            "value": "正在停止 · PID %@"
           }
         }
       }
@@ -3939,12 +4019,12 @@
         }
       }
     },
-    "Stopping… sent SIGTERM to PID %lld": {
+    "Stopping… sent SIGTERM to PID %@": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "正在停止… 已向 PID %lld 发送 SIGTERM"
+            "value": "正在停止… 已向 PID %@ 发送 SIGTERM"
           }
         }
       }
@@ -4045,6 +4125,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "XML 不是有效的属性列表字典。"
+          }
+        }
+      }
+    },
+    "The app is gone. Sauber, a free app, finds what it left behind.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "应用已不存在。免费应用 Sauber 可以找到它留下的文件。"
           }
         }
       }
@@ -4169,6 +4259,16 @@
         }
       }
     },
+    "This job’s app is gone. Sauber shows what it left behind; nothing is removed until you say so there.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此任务所属的应用已不存在。Sauber 会显示它留下的文件；在你确认之前不会移除任何内容。"
+          }
+        }
+      }
+    },
     "Time": {
       "localizations": {
         "zh-Hans": {
@@ -4279,12 +4379,12 @@
         }
       }
     },
-    "Turning off… waiting for PID %lld to quit": {
+    "Turning off… waiting for PID %@ to quit": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "正在关闭… 等待 PID %lld 退出"
+            "value": "正在关闭… 等待 PID %@ 退出"
           }
         }
       }
