@@ -62,6 +62,9 @@ exit code — and tells you in plain words what's wrong and how to fix it.
   pinned jobs, or `ldm`.
 - **Script it.** `ldm` is the same core as a CLI, with `--json`, `--dry-run` that prints
   the exact `launchctl` commands, and documented exit codes.
+- **In your language.** The app is available in English, German, French, Italian, Spanish,
+  Brazilian Portuguese, Russian, Japanese and Simplified Chinese, and follows your Mac's
+  language. The Doctor's explanations, schedules and `ldm` are in English for now.
 
 <table>
   <tr>

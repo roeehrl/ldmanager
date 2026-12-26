@@ -4,10 +4,52 @@
     "NSAppleEventsUsageDescription": {
       "extractionState": "manual",
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LD Manager bittet macOS um Administratorrechte, um System-Daemons zu verwalten."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "LD Manager asks macOS for administrator rights to manage system daemons."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LD Manager pide a macOS permisos de administrador para gestionar los daemons del sistema."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LD Manager demande à macOS des droits d’administrateur pour gérer les démons système."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LD Manager chiede a macOS diritti di amministratore per gestire i daemon di sistema."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LD Managerは、システムデーモンを管理するためにmacOSに管理者権限を要求します。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O LD Manager pede ao macOS direitos de administrador para gerenciar daemons do sistema."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LD Manager запрашивает у macOS права администратора, чтобы управлять системными демонами."
           }
         },
         "zh-Hans": {

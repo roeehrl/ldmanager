@@ -198,7 +198,7 @@ struct JobTableView: View {
             TableColumn("Runs", value: \.runs) { row in
                 Text(row.runs > 0 ? row.runs.formatted() : "—").monospacedDigit().foregroundStyle(.secondary)
             }
-            .width(min: 44, ideal: 60)
+            .width(min: 72, ideal: 76)
             TableColumn("Result", value: \.result) { row in
                 Text(row.result)
                     .foregroundStyle(model.resultColor(row.job))

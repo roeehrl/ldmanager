@@ -298,7 +298,7 @@ struct InspectorView: View {
 
     var command: some View {
         VStack(alignment: .leading, spacing: 6) {
-            SectionLabel("Runs")
+            SectionLabel("Runs (command)")
             Text(Shell.commandLine(job.definition.commandLine)
                 .replacingOccurrences(of: FileManager.default.homeDirectoryForCurrentUser.path, with: "~"))
                 .font(.caption.monospaced())
