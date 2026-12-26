@@ -268,6 +268,8 @@ struct ProblemDetail: View {
                     }
                 }
 
+                SauberRow(job: job)
+
                 if let raw = job.detail?.raw, !raw.isEmpty {
                     DisclosureGroup("Evidence — launchctl print") {
                         Text(evidence(raw))

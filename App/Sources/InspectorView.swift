@@ -14,6 +14,7 @@ struct InspectorView: View {
                 header
                 activeCard
                 layers
+                SauberRow(job: job)
                 schedule
                 command
                 log

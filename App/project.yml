@@ -28,6 +28,10 @@ targets:
     info:
       path: Info.plist
       properties:
+        CFBundleURLTypes:
+          - CFBundleURLName: io.github.roeehrl.ldmanager
+            CFBundleTypeRole: Viewer
+            CFBundleURLSchemes: [ldmanager]
         SUFeedURL: https://roeehrl.github.io/ldmanager/appcast.xml
         SUPublicEDKey: "zTlAX/bV2AFHecDNaxE6yFBr6TZrpow+SNQ89NrVj60="
         SUEnableAutomaticChecks: true

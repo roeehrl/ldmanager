@@ -459,3 +459,47 @@ import Testing
         #expect(HelperPolicy.bundleBuild(executable: "/usr/bin/true") == nil)
     }
 }
+
+@Suite struct AppLinks {
+    func link(_ s: String) -> IncomingLink? { URL(string: s).flatMap(IncomingLink.init) }
+
+    @Test func incoming() {
+        #expect(link("ldmanager://job?label=com.example.a&scope=allUsers") == .job(label: "com.example.a", scope: .allUsers))
+        #expect(link("ldmanager://job?label=com.example.a") == .job(label: "com.example.a", scope: nil))
+        #expect(link("ldmanager://job?label=a%20b%26c&scope=bogus") == .job(label: "a b&c", scope: nil))
+        #expect(link("ldmanager://doctor") == .doctor(label: nil))
+        #expect(link("ldmanager://doctor?label=com.example.a") == .doctor(label: "com.example.a"))
+        for bad in ["ldmanager://job", "ldmanager://job?label=", "ldmanager://job?label=a%0Ab", "ldmanager://stop?label=a",
+                    "https://job?label=a", "ldmanager://job?label=" + String(repeating: "a", count: 513)] {
+            #expect(link(bad) == nil, "\(bad)")
+        }
+        #expect(IncomingLink.Scope.apple.contains(.appleDaemon))
+        #expect(!IncomingLink.Scope.user.contains(.system))
+    }
+
+    func definition(_ raw: [String: Any]) -> JobDefinition {
+        JobDefinition(url: URL(fileURLWithPath: "/tmp/com.example.a.plist"), scope: .user, raw: raw)
+    }
+
+    @Test func owningApp() throws {
+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("ldm-app-\(UUID().uuidString)")
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let contents = dir.appendingPathComponent("X.app/Contents")
+        try FileManager.default.createDirectory(at: contents, withIntermediateDirectories: true)
+        try (["CFBundleIdentifier": "com.example.x"] as NSDictionary).write(to: contents.appendingPathComponent("Info.plist"))
+
+        let here = OwningApp(definition(["Program": contents.path + "/Library/Y.app/Contents/MacOS/y"])) { _ in false }
+        #expect(here?.bundleID == "com.example.x" && here?.isInstalled == true)
+        #expect(SauberLink.url(for: here!, label: "l")?.absoluteString == "sauber://applications?bundle=com.example.x")
+
+        let gone = OwningApp(definition(["Program": "/usr/local/bin/y", "AssociatedBundleIdentifiers": ["com.example.z"]])) { _ in false }
+        #expect(gone?.isInstalled == false)
+        #expect(SauberLink.url(for: gone!, label: "l")?.absoluteString == "sauber://applications?bundle=com.example.z&tab=leftovers")
+
+        let unnamed = OwningApp(definition(["ProgramArguments": [dir.path + "/Gone.app/Contents/MacOS/g"]])) { _ in false }
+        #expect(unnamed?.bundleID == nil && unnamed?.isInstalled == false)
+        #expect(SauberLink.url(for: unnamed!, label: "com.example.a")?.absoluteString == "sauber://startup?label=com.example.a")
+
+        #expect(OwningApp(definition(["Program": "/usr/bin/true"])) { _ in true } == nil)
+    }
+}

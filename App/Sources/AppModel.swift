@@ -435,6 +435,60 @@ final class AppModel {
         appleJobs = await Task.detached { Inventory.load(.init(scopes: [.appleAgent, .appleDaemon], details: false)) }.value
     }
 
+    /// The label from a link that matched no job.
+    var linkNotFound: String?
+    /// The job a link selected, until the table has scrolled to it.
+    var scrollToJobID: Job.ID?
+
+    /// Shows what an `ldmanager://` link names. Never changes a job.
+    func open(_ url: URL) {
+        guard let link = IncomingLink(url) else { return }
+        NSApp.activate()
+        // Leave an open editor or question alone: the user may have unsaved work in it.
+        guard !isSheetOpen else { return }
+        Task {
+            for _ in 0..<100 where !hasLoaded { try? await Task.sleep(for: .milliseconds(100)) }
+            guard !isSheetOpen else { return }
+            linkNotFound = nil
+            switch link {
+            case .job(let label, let scope): await showJob(label, scope)
+            case .doctor(let label): showProblem(label)
+            }
+        }
+    }
+
+    private func showJob(_ label: String, _ scope: IncomingLink.Scope?) async {
+        search = ""
+        func find() -> Job? { allJobs.first { $0.label == label && scope?.contains($0.scope) != false } }
+        if find() == nil && appleJobs.isEmpty && (scope == nil || scope == .apple) { await loadApple() }
+        if let job = find() {
+            sidebar = job.scope.isApple ? .apple : .scope(job.scope)
+            selectedJobID = job.id
+            scrollToJobID = job.id
+            showInspector = true
+        } else {
+            switch scope {
+            case .apple: sidebar = .apple
+            case .allUsers: sidebar = .scope(.allUsers)
+            case .system: sidebar = .scope(.system)
+            case .user, nil: sidebar = .scope(.user)
+            }
+            linkNotFound = label
+        }
+    }
+
+    /// A job without a problem opens in its list instead.
+    private func showProblem(_ label: String?) {
+        guard let label else { sidebar = .problems; return }
+        if let d = diagnoses.first(where: { $0.job.label == label }) {
+            sidebar = .problems
+            selectedProblemID = d.id
+            showInspector = true
+        } else {
+            Task { await showJob(label, nil) }
+        }
+    }
+
     var allJobs: [Job] { jobs + appleJobs }
 
     func job(_ id: Job.ID?) -> Job? {
