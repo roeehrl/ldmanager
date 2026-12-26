@@ -15,6 +15,9 @@
 # or a stored notarytool profile:
 #
 #   NOTARY_PROFILE=my-profile scripts/release.sh
+#
+# The update feed is signed with the EdDSA key in the login keychain (account "ldmanager"),
+# or with the key file named by SPARKLE_KEY_FILE.
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
@@ -34,12 +37,15 @@ else
   exit 1
 fi
 
+# Releases are signed by one team. The approved helper is tied to it, so a build signed by
+# another team must never go out by accident.
+TEAM="J9WSQUD2PU"
 if [ -z "${SIGN_IDENTITY:-}" ]; then
-  SIGN_IDENTITY=$(security find-identity -v -p codesigning | sed -n 's/.*"\(Developer ID Application: .*\)"/\1/p' | head -1)
+  SIGN_IDENTITY=$(security find-identity -v -p codesigning | sed -n "s/.*\"\(Developer ID Application: .*($TEAM)\)\"/\1/p" | head -1)
 fi
 case "$SIGN_IDENTITY" in
-  "Developer ID Application: "*) ;;
-  *) echo "A Developer ID Application certificate is required for a release." >&2; exit 1 ;;
+  "Developer ID Application: "*"($TEAM)") ;;
+  *) echo "A Developer ID Application certificate of team $TEAM is required for a release." >&2; exit 1 ;;
 esac
 export SIGN_IDENTITY
 
@@ -109,7 +115,12 @@ STAGE="$OUT/sparkle"
 mkdir -p "$STAGE"
 cp "$OUT/LD-Manager.dmg" "$STAGE/"
 cp "$NOTES" "$STAGE/LD-Manager.md"
-"$SPARKLE_BIN/generate_appcast" --account ldmanager \
+if [ -n "${SPARKLE_KEY_FILE:-}" ]; then
+  SPARKLE_KEY=(--ed-key-file "$SPARKLE_KEY_FILE")
+else
+  SPARKLE_KEY=(--account ldmanager)
+fi
+"$SPARKLE_BIN/generate_appcast" "${SPARKLE_KEY[@]}" \
   --download-url-prefix "https://github.com/roeehrl/ldmanager/releases/download/v$VERSION/" \
   --link "https://github.com/roeehrl/ldmanager" \
   --full-release-notes-url "https://github.com/roeehrl/ldmanager/releases/tag/v$VERSION" \
