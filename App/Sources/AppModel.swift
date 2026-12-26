@@ -205,6 +205,7 @@ final class AppModel {
     }
 
     @ObservationIgnored private var repairAttempted = false
+    @ObservationIgnored private var isRepairingHelper = false
 
     /// macOS's "enabled" isn't proof the helper runs: after the app moves, the
     /// registration still points at the old copy. Check that it answers, and if
@@ -220,7 +221,22 @@ final class AppModel {
         helperState = .broken
         guard !repairAttempted else { return }
         repairAttempted = true
+        await repairHelperWithRetries()
+    }
+
+    /// When an update is signed by a different team, macOS still holds the old team's launch
+    /// requirement. The first re-registration reuses it, so the helper fails to start; launchd
+    /// retries after about ten seconds, and only then does macOS store the new requirement.
+    /// Registering again after that works, without a new approval.
+    private func repairHelperWithRetries() async {
         await repairHelper()
+        for _ in 0..<2 {
+            guard helperState == .broken else { return }
+            try? await Task.sleep(for: .seconds(15))
+            // The Repair button may have fixed it, or the user turned it off meanwhile.
+            guard helperState == .broken, helperService.status == .enabled else { return }
+            await repairHelper()
+        }
     }
 
     /// After an update, launchd may still be running the previous helper. Ask it to
@@ -250,7 +266,7 @@ final class AppModel {
         }
         guard !repairAttempted else { return }
         repairAttempted = true
-        await repairHelper()
+        await repairHelperWithRetries()
     }
 
     /// Before installing an update: let the helper quit, so it isn't running from the old bundle.
@@ -267,6 +283,9 @@ final class AppModel {
 
     /// Unregisters and registers the helper again from this copy of the app.
     func repairHelper() async {
+        guard !isRepairingHelper else { return }
+        isRepairingHelper = true
+        defer { isRepairingHelper = false }
         try? await helperService.unregister()
         // Registering right after unregistering can fail; macOS needs a moment.
         try? await Task.sleep(for: .seconds(2))

@@ -7,6 +7,10 @@
 > - The menu bar's "ready" row installs the staged update directly (Sparkle ignores `checkForUpdates`
 >   while an update waits for quit).
 > - `scripts/publish-appcast.sh` publishes the feed to the `gh-pages` branch after checking the release asset.
+> - 0.1.6 changed the signing team (MKNM96EU7J to J9WSQUD2PU). Tested on macOS 26.4 with the helper approved under
+>   0.1.5: macOS keeps the approval, but the first re-registration reuses the old launch requirement and the helper
+>   exits with 78. macOS stores the new requirement about ten seconds later, and registering again then works, so the
+>   app repairs the helper up to three times, 15 seconds apart.
 > - End-to-end tests serve a signed feed from `http://127.0.0.1` (exempt from App Transport Security)
 >   with `defaults write io.github.roeehrl.ldmanager LDMStagingFeedURL …`; `file://` feeds are refused.
 
