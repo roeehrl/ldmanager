@@ -4,26 +4,24 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>LD Manager</title>
         <item>
-            <title>0.1.6</title>
-            <pubDate>Sat, 26 Dec 2026 23:56:27 +0200</pubDate>
+            <title>0.1.7</title>
+            <pubDate>Sun, 27 Dec 2026 10:01:41 +0200</pubDate>
             <link>https://github.com/roeehrl/ldmanager</link>
-            <sparkle:fullReleaseNotesLink>https://github.com/roeehrl/ldmanager/releases/tag/v0.1.6</sparkle:fullReleaseNotesLink>
-            <sparkle:version>7</sparkle:version>
-            <sparkle:shortVersionString>0.1.6</sparkle:shortVersionString>
+            <sparkle:fullReleaseNotesLink>https://github.com/roeehrl/ldmanager/releases/tag/v0.1.7</sparkle:fullReleaseNotesLink>
+            <sparkle:version>8</sparkle:version>
+            <sparkle:shortVersionString>0.1.7</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="markdown"><![CDATA[## LD Manager 0.1.6
+            <description sparkle:format="markdown"><![CDATA[## LD Manager 0.1.7
 
-- **Crash fixed.** With a job selected, opening the Job menu crashed LD Manager, and a keyboard shortcut such as ⌘C could too. Thanks to junyan-zhang for the report.
-- **macOS 15.** LD Manager and `ldm` now run on macOS 15 Sequoia as well as macOS 26 and later.
-- **Simplified Chinese.** The app is available in Simplified Chinese, translated by YuTong-dev. Job states and the explanations under Problems are still in English.
-- **Links.** `ldmanager://job?label=…` opens a job and `ldmanager://doctor` opens Problems. Links only show things; they can’t start, stop or change a job.
-- **New signing name.** LD Manager is now signed by Codonic Dev LLC; earlier versions were signed by BlueGuru LLC. If you use the privileged helper, it can show “Helper not responding” for up to a minute after this update while macOS switches over. It repairs itself, and your approval is kept. If it doesn’t, choose Repair Helper in the sidebar.
+- **Seven more languages.** The app is now available in German, French, Italian, Spanish, Brazilian Portuguese, Russian and Japanese, as well as English and Simplified Chinese. It follows your Mac’s language. Some job states, schedules, the explanations under Problems and `ldm` are still in English.
+- **Corrections welcome.** The new translations haven’t been reviewed by native speakers yet. If something reads wrong, please [open an issue](https://github.com/roeehrl/ldmanager/issues).
+- **Runs column.** The column is a little wider, so its title fits in every language.
 ]]></description>
-            <enclosure url="https://github.com/roeehrl/ldmanager/releases/download/v0.1.6/LD-Manager.dmg" length="4360435" type="application/octet-stream" sparkle:edSignature="NEYbxq99bA7wAZRAXRAWl3vDRB8lMSdh7ZOd7dBUNnJsySxMtE167u8kuNhgrMq5fTJbOHK0y2G8kYfbHKjrDw=="></enclosure>
+            <enclosure url="https://github.com/roeehrl/ldmanager/releases/download/v0.1.7/LD-Manager.dmg" length="4465906" type="application/octet-stream" sparkle:edSignature="2U4evO5Utb6n7ulWQIFnPlggPvITaTvsy32QzcJ0WaEf5s4sojaAXC4O/8wvN2gn8u7r5EAuxKNTD3eSF0EUDg=="></enclosure>
         </item>
     </channel>
 </rss><!-- sparkle-signatures:
-edSignature: ogcBnPLbzOtPuUQs4+Of9tgurZsSCfGoD/oMJSSyfylTgXQ91qe9mbZFDhpguzL0bbGtrdsGhvBbmywodfhRDQ==
-length: 2351
+edSignature: J6EaK0/LAiVMQrNpX268nRUMfl1jaLDgzUMGGEf9PtGVG1sPhq0B7gHdxm9uyCVDBExKDhbHTERR2Gn4goLdAQ==
+length: 1989
 -->
