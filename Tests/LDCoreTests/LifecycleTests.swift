@@ -237,6 +237,48 @@ private func findings(_ j: Job) -> [String: Severity] {
         #expect(findings(job(["ProgramArguments": ["/bin/sh", "-c", "ls ~/x"]]))["tilde"] == nil)
     }
 
+    @Test func shellSyntaxInArguments() {
+        func found(_ argv: [String]) -> Finding? {
+            Doctor.diagnose(job(["ProgramArguments": argv])).findings.first { $0.id == "shellsyntax" }
+        }
+        // launchd passes all of these to the program as they are.
+        for arg in ["|", "||", "&&", "&", ";", ">", ">>", "<", "2>&1", "2>/dev/null", ">>/tmp/x.log", ">x.log", "</dev/null",
+                    "$HOME/x", "${HOME}/x", "--dir=$HOME", "$HOME/Library/Application Support/x", "$(hostname)", "x-$(date +%F).tgz", "`date`",
+                    "/tmp/*.log", "/Library/Application Support/*", "logs/*", "*.log"] {
+            #expect(found(["/bin/echo", arg])?.severity == .warning, "\(arg) isn’t flagged")
+        }
+        let copy = found(["/bin/cp", "-R", "$HOME/a", "/tmp/b", "&&", "/bin/echo", "done"])
+        #expect(copy?.detail.contains("$HOME/a, &&") == true)
+        #expect(copy?.detail.contains("/bin/sh -c '<the command>'") == true)
+    }
+
+    @Test func argumentsThatOnlyResembleShellSyntax() {
+        for argv in [
+            ["/bin/echo", "plain", "--flag", "a;b", "a&b", "50%", "<title>", ">=1.0", ">5", "$5", "^a$", "https://example.com/?a=1&b=2"],
+            ["/usr/bin/ssh", "host", "cd /tmp && ls > x; echo $HOME *"],
+            ["/usr/bin/osascript", "-e", "tell application \"Finder\" to activate; beep"],
+            ["/usr/bin/awk", "$NF>3 {print $1}", "/tmp/x"],
+            ["/usr/bin/find", "/tmp", "-name", "*.log", "-exec", "/bin/rm", "{}", ";"],
+            ["/usr/bin/rsync", "-a", "--exclude", "*.tmp", "--exclude", "/tmp/*", "--include=*.txt", "/a", "/b"],
+            ["/usr/local/bin/backup", "* * * * *"],
+        ] {
+            #expect(findings(job(["ProgramArguments": argv]))["shellsyntax"] == nil, "\(argv) is flagged")
+        }
+    }
+
+    @Test func aShellMayGetShellSyntax() {
+        for argv in [
+            ["/bin/sh", "-c", "ls $HOME/*.log | wc -l > /tmp/n && echo done"],
+            ["/bin/zsh", "-lc", "$HOME/bin/run"],
+            ["/usr/bin/env", "bash", "-c", "$HOME/bin/run"],
+            ["/usr/bin/caffeinate", "-i", "/bin/sh", "-c", "$HOME/bin/run"],
+        ] {
+            #expect(findings(job(["ProgramArguments": argv]))["shellsyntax"] == nil, "\(argv) is flagged")
+        }
+        // Without -c the shell runs a script, and its arguments still aren't expanded.
+        #expect(findings(job(["ProgramArguments": ["/bin/sh", "/tmp/x.sh", "$HOME/a"]]))["shellsyntax"] == .warning)
+    }
+
     @Test func permissions() throws {
         let s = try Scratch()
         let world = try s.file("w.plist", "x", mode: 0o666)
