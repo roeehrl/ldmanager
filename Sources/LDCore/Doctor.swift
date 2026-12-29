@@ -186,8 +186,9 @@ public enum Doctor {
         // 4. Program
         checkProgram(def, check: check, find: find)
 
-        // 5. ~ and relative paths (launchd never expands ~)
+        // 5. ~, relative paths and shell syntax (launchd never expands anything)
         checkPaths(def, check: check, find: find)
+        checkShellSyntax(def, check: check, find: find)
 
         // 6. Ownership and permissions of the plist (stat follows symlinks)
         checkPermissions(job, check: check, find: find)
@@ -370,6 +371,43 @@ public enum Doctor {
         default:
             check("quarantine", "Program isn’t blocked by quarantine", true, "Downloaded, approved")
         }
+    }
+
+    // MARK: Shell syntax
+
+    static func checkShellSyntax(_ def: JobDefinition, check: (String, String, Bool?, String?) -> Void,
+                                 find: (String, Severity, String, String, [Fix]) -> Void) {
+        let found = shellSyntax(in: def.commandLine)
+        guard !found.isEmpty else { return }
+        check("shellsyntax", "Arguments don’t rely on a shell", false, found.joined(separator: " "))
+        find("shellsyntax", .warning, "Its arguments contain shell syntax",
+             "launchd isn’t a shell, so the program receives \(found.joined(separator: ", ")) literally. To let a shell handle it, wrap the command: /bin/sh -c '<the command>'.",
+             [.editPlist])
+    }
+
+    /// The arguments only a shell would act on: `|`, `&&`, `;`, `&`, redirections, `$NAME`,
+    /// `$(…)` and file names with `*`. Measured: launchd passes each of them on as it is,
+    /// and EnableGlobbing makes no difference. Text with spaces isn't judged, because it is
+    /// often meant for the program (a command for ssh, a script for osascript).
+    static func shellSyntax(in argv: [String]) -> [String] {
+        // A -c script is for the shell, also behind caffeinate, nice and the like.
+        guard !argv.indices.contains(where: { isShellCommand(Array(argv[$0...])) }) else { return [] }
+        // These give `;`, `$` and `*` a meaning of their own.
+        let own: Set<String> = ["find", "grep", "egrep", "sed", "awk", "perl"]
+        let hasOwnSyntax = argv.contains { own.contains(($0 as NSString).lastPathComponent) }
+        return argv.indices.dropFirst().filter { i in
+            let arg = argv[i]
+            if arg.wholeMatch(of: #/\|\|?|&&?|[0-9&]?>>?(&[0-9-]|[^=0-9>&\s]\S*)?|<(/[^>\s]*)?/#) != nil { return true }
+            if hasOwnSyntax { return false }
+            if arg == ";" { return true }
+            if arg.contains(#/(^|[=:,/])\$([A-Za-z_]\w*|\{[A-Za-z_]\w*\})($|[/.:,-])/#) { return true }
+            if arg.wholeMatch(of: #/\S*(\$\([^)]+\)|`[^`]+`)\S*/#) != nil { return true }
+            // A pattern after an option such as --exclude is for the program.
+            let previous = argv[i - 1]
+            if previous == "-x" || (previous.hasPrefix("--") && previous != "--") { return false }
+            return arg.contains("*") && (arg == "*" || arg.hasPrefix("*.") || arg.contains("/"))
+                && !arg.hasPrefix("-") && arg.wholeMatch(of: #/(\S|\s\w)*/#) != nil
+        }.map { argv[$0] }
     }
 
     // MARK: Paths
